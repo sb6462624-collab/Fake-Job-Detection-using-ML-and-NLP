@@ -1,0 +1,2 @@
+model,accuracy,precision,recall,f1_score,roc_auc,true_negative,false_positive,false_negative,true_positive
+Logistic Regression + 1000 Fake Jobs,0.9801454138702461,0.7712765957446809,0.838150289017341,0.8033240997229917,0.977143594821978,3360,43,28,145

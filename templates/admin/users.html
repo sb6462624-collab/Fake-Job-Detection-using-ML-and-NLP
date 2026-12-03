@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Registered Users - JobSafe AI Admin</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        body {
+            background: #f5f7fb;
+        }
+
+        .main-card {
+            border-radius: 18px;
+        }
+
+        .summary-card {
+            border-radius: 16px;
+        }
+
+        .user-table {
+            min-width: 1000px;
+        }
+
+        .user-table th,
+        .user-table td {
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        .search-box {
+            max-width: 400px;
+        }
+
+        .delete-btn {
+            min-width: 90px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+
+    <div class="container">
+
+        <a
+            class="navbar-brand fw-bold"
+            href="/admin"
+        >
+            🛡️ JobSafe AI Admin
+        </a>
+
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#adminNavbar"
+            aria-controls="adminNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+        >
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+
+        <div
+            class="collapse navbar-collapse"
+            id="adminNavbar"
+        >
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link"
+                        href="/"
+                    >
+                        Home
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link"
+                        href="/about"
+                    >
+                        About Us
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link"
+                        href="/register"
+                    >
+                        Register
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link"
+                        href="/predict"
+                    >
+                        Check Job
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link"
+                        href="/dashboard"
+                    >
+                        Dashboard
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link text-warning fw-bold"
+                        href="/admin"
+                    >
+                        Admin Account
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link active"
+                        href="/admin/users"
+                    >
+                        Users
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link"
+                        href="/admin/predictions"
+                    >
+                        Predictions
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item ms-lg-2">
+
+                    <a
+                        class="btn btn-danger"
+                        href="/logout"
+                    >
+                        Logout
+                    </a>
+
+                </li>
+
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<section class="py-5 bg-white">
+
+    <div class="container">
+
+        <div class="text-center">
+
+            <span class="badge bg-dark mb-3">
+                ADMIN USER MANAGEMENT
+            </span>
+
+            <h1 class="fw-bold">
+                Registered Users
+            </h1>
+
+            <p class="lead text-muted">
+                View, search and manage registered users of JobSafe AI.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CONTENT
+===================================================== -->
+
+<section class="py-5">
+
+    <div class="container">
+
+
+        <!-- =================================================
+             FLASH MESSAGES
+        ================================================== -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                {% for category, message in messages %}
+
+                    <div
+                        class="alert alert-{{ category }} alert-dismissible fade show"
+                        role="alert"
+                    >
+
+                        {{ message }}
+
+                        <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"
+                        ></button>
+
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        {% if users %}
+
+
+        <!-- =================================================
+             SUMMARY CARDS
+        ================================================== -->
+
+        <div class="row g-4 mb-4">
+
+
+            <!-- TOTAL USERS -->
+
+            <div class="col-md-4">
+
+                <div class="card border-0 shadow-sm summary-card">
+
+                    <div class="card-body text-center p-4">
+
+                        <div style="font-size:45px;">
+                            👥
+                        </div>
+
+                        <h6 class="text-muted mt-2">
+                            Total Registered Users
+                        </h6>
+
+                        <h2 class="fw-bold text-primary">
+                            {{ users|length }}
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- LATEST USER -->
+
+            <div class="col-md-4">
+
+                <div class="card border-0 shadow-sm summary-card">
+
+                    <div class="card-body text-center p-4">
+
+                        <div style="font-size:45px;">
+                            👤
+                        </div>
+
+                        <h6 class="text-muted mt-2">
+                            Latest User
+                        </h6>
+
+                        <h5 class="fw-bold">
+                            {{ users[0]["name"] }}
+                        </h5>
+
+                        <small class="text-muted">
+                            {{ users[0]["email"] }}
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACCESS CONTROL -->
+
+            <div class="col-md-4">
+
+                <div class="card border-0 shadow-sm summary-card">
+
+                    <div class="card-body text-center p-4">
+
+                        <div style="font-size:45px;">
+                            🔐
+                        </div>
+
+                        <h6 class="text-muted mt-2">
+                            Access Control
+                        </h6>
+
+                        <p class="mb-0 fw-semibold">
+                            Admin / User Roles
+                        </p>
+
+                        <small class="text-muted">
+                            Admin accounts are protected
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             USER RECORDS
+        ================================================== -->
+
+        <div class="card border-0 shadow main-card">
+
+            <div class="card-body p-4">
+
+
+                <div
+                    class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3"
+                >
+
+                    <div>
+
+                        <h3 class="fw-bold mb-1">
+                            User Records
+                        </h3>
+
+                        <p class="text-muted mb-0">
+                            Registered account information stored in SQLite.
+                        </p>
+
+                    </div>
+
+
+                    <a
+                        href="/admin"
+                        class="btn btn-outline-dark"
+                    >
+                        ← Back to Admin Dashboard
+                    </a>
+
+                </div>
+
+
+                <!-- SEARCH USERS -->
+
+                <div class="mb-4">
+
+                    <label
+                        for="userSearch"
+                        class="form-label fw-semibold"
+                    >
+                        🔍 Search Users
+                    </label>
+
+                    <input
+                        type="text"
+                        id="userSearch"
+                        class="form-control search-box"
+                        placeholder="Search by name, email or role..."
+                        onkeyup="searchUsers()"
+                    >
+
+                </div>
+
+
+                <!-- USER TABLE -->
+
+                <div class="table-responsive">
+
+                    <table
+                        class="table table-bordered table-hover align-middle user-table"
+                        id="usersTable"
+                    >
+
+                        <thead class="table-dark">
+
+                            <tr>
+
+                                <th>#</th>
+
+                                <th>User ID</th>
+
+                                <th>Name</th>
+
+                                <th>Email Address</th>
+
+                                <th>Role</th>
+
+                                <th>Registered Date</th>
+
+                                <th>Action</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for user in users %}
+
+                            <tr>
+
+
+                                <td>
+                                    {{ loop.index }}
+                                </td>
+
+
+                                <td>
+                                    {{ user["id"] }}
+                                </td>
+
+
+                                <td class="fw-bold">
+
+                                    👤 {{ user["name"] }}
+
+                                </td>
+
+
+                                <td>
+
+                                    {{ user["email"] }}
+
+                                </td>
+
+
+                                <td>
+
+                                    {% if user["role"] == "admin" %}
+
+                                        <span
+                                            class="badge bg-danger px-3 py-2"
+                                        >
+                                            🔐 Admin
+                                        </span>
+
+                                    {% else %}
+
+                                        <span
+                                            class="badge bg-primary px-3 py-2"
+                                        >
+                                            👤 User
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <td>
+
+                                    {{ user["created_at"] }}
+
+                                </td>
+
+
+                                <td>
+
+                                    {% if user["role"] == "admin" %}
+
+                                        <span
+                                            class="badge bg-secondary px-3 py-2"
+                                        >
+                                            🔒 Protected
+                                        </span>
+
+                                    {% else %}
+
+                                        <form
+                                            action="{{ url_for('admin_delete_user', user_id=user['id']) }}"
+                                            method="POST"
+                                            class="d-inline"
+                                            onsubmit="return confirmDeleteUser('{{ user['name'] }}');"
+                                        >
+
+                                            <button
+                                                type="submit"
+                                                class="btn btn-danger btn-sm delete-btn"
+                                            >
+                                                🗑 Delete
+                                            </button>
+
+                                        </form>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div
+                    id="noResults"
+                    class="alert alert-info mt-3 d-none"
+                >
+
+                    No matching users found.
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             DELETE INFORMATION
+        ================================================== -->
+
+        <div class="alert alert-danger mt-4">
+
+            <strong>
+                ⚠️ Delete User:
+            </strong>
+
+            Deleting a normal user will also delete that user's
+            prediction history.
+
+            Admin accounts cannot be deleted from this page.
+
+        </div>
+
+
+        <!-- =================================================
+             SECURITY NOTE
+        ================================================== -->
+
+        <div class="alert alert-warning mt-3">
+
+            <strong>
+                🔐 Security Notice:
+            </strong>
+
+            User passwords are stored as password hashes
+            and are never displayed on this page.
+
+            Only authorized administrators can access
+            registered user information.
+
+        </div>
+
+
+        {% else %}
+
+
+        <!-- =================================================
+             EMPTY STATE
+        ================================================== -->
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-7">
+
+                <div class="card border-0 shadow-sm main-card">
+
+                    <div class="card-body text-center p-5">
+
+                        <div style="font-size:80px;">
+                            👥
+                        </div>
+
+                        <h2 class="fw-bold mt-3">
+                            No Users Found
+                        </h2>
+
+                        <p class="text-muted">
+                            No users have registered in the system yet.
+                        </p>
+
+                        <a
+                            href="/admin"
+                            class="btn btn-primary"
+                        >
+                            Back to Admin Dashboard
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="bg-dark text-white py-4">
+
+    <div class="container text-center">
+
+        <p class="mb-1">
+            JobSafe AI - Admin User Management
+        </p>
+
+        <small class="text-secondary">
+            Fake Job Detection Using Machine Learning & NLP
+        </small>
+
+    </div>
+
+</footer>
+
+
+<!-- =====================================================
+     SEARCH USERS JAVASCRIPT
+===================================================== -->
+
+<script>
+
+    function searchUsers() {
+
+        const input =
+            document.getElementById("userSearch");
+
+        const filter =
+            input.value.toLowerCase();
+
+        const table =
+            document.getElementById("usersTable");
+
+        const rows =
+            table
+                .getElementsByTagName("tbody")[0]
+                .getElementsByTagName("tr");
+
+        let visibleRows = 0;
+
+
+        for (
+            let i = 0;
+            i < rows.length;
+            i++
+        ) {
+
+            const text =
+                rows[i]
+                    .innerText
+                    .toLowerCase();
+
+
+            if (
+                text.includes(filter)
+            ) {
+
+                rows[i].style.display = "";
+
+                visibleRows++;
+
+            } else {
+
+                rows[i].style.display = "none";
+
+            }
+
+        }
+
+
+        const noResults =
+            document.getElementById("noResults");
+
+
+        if (visibleRows === 0) {
+
+            noResults.classList.remove(
+                "d-none"
+            );
+
+        } else {
+
+            noResults.classList.add(
+                "d-none"
+            );
+
+        }
+
+    }
+
+
+    function confirmDeleteUser(userName) {
+
+        return confirm(
+            "Are you sure you want to delete user \"" +
+            userName +
+            "\"?\n\n" +
+            "This will also delete all prediction history for this user."
+        );
+
+    }
+
+</script>
+
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Batch Results - JobSafe AI</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        body {
+            background: #f5f7fb;
+        }
+
+        .main-card {
+            border-radius: 18px;
+        }
+
+        .metric-card {
+            border-radius: 16px;
+        }
+
+        .result-table {
+            min-width: 1000px;
+        }
+
+        .result-table th,
+        .result-table td {
+            vertical-align: middle;
+        }
+
+        .prediction-badge {
+            font-size: 13px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+
+    <div class="container">
+
+        <a
+            class="navbar-brand fw-bold"
+            href="/"
+        >
+            🛡️ JobSafe AI
+        </a>
+
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbar"
+            aria-controls="navbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+        >
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+
+        <div
+            class="collapse navbar-collapse"
+            id="navbar"
+        >
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link"
+                        href="/"
+                    >
+                        Home
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link"
+                        href="/about"
+                    >
+                        About Us
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link"
+                        href="/register"
+                    >
+                        Register
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link"
+                        href="/predict"
+                    >
+                        Check Job
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link active"
+                        href="/dashboard"
+                    >
+                        Dashboard
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link text-warning fw-bold"
+                        href="/admin"
+                    >
+                        Admin Account
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item ms-lg-2">
+
+                    <a
+                        class="btn btn-danger"
+                        href="/logout"
+                    >
+                        Logout
+                    </a>
+
+                </li>
+
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<section class="py-5 bg-white">
+
+    <div class="container">
+
+        <div class="text-center">
+
+            <span class="badge bg-success mb-3">
+                BATCH ANALYSIS COMPLETED
+            </span>
+
+            <h1 class="fw-bold">
+                📊 Batch Dataset Results
+            </h1>
+
+            <p class="lead text-muted">
+
+                JobSafe AI analyzed the uploaded dataset
+                using the active Machine Learning model.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<section class="py-5">
+
+    <div class="container">
+
+
+        <!-- =================================================
+             DATASET SUMMARY
+        ================================================== -->
+
+        <div class="card border-0 shadow-sm main-card mb-4">
+
+            <div class="card-body p-4">
+
+                <div
+                    class="d-flex justify-content-between align-items-center flex-wrap gap-3"
+                >
+
+                    <div>
+
+                        <h3 class="fw-bold mb-2">
+                            📂 Dataset Summary
+                        </h3>
+
+                        <p class="text-muted mb-0">
+
+                            Uploaded File:
+
+                            <strong>
+                                {{ filename }}
+                            </strong>
+
+                        </p>
+
+                    </div>
+
+
+                    <a
+                        href="{{ url_for('download_batch_result', result_file=result_file) }}"
+                        class="btn btn-success btn-lg"
+                    >
+                        ⬇️ Download Results CSV
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             SUMMARY CARDS
+        ================================================== -->
+
+        <h2 class="fw-bold mb-4">
+            Prediction Summary
+        </h2>
+
+
+        <div class="row g-4 mb-5">
+
+
+            <!-- TOTAL -->
+
+            <div class="col-md-3">
+
+                <div class="card border-0 shadow-sm metric-card h-100">
+
+                    <div class="card-body text-center p-4">
+
+                        <div style="font-size:45px;">
+                            📋
+                        </div>
+
+                        <h6 class="text-muted mt-2">
+                            Total Rows
+                        </h6>
+
+                        <h2 class="fw-bold text-primary">
+                            {{ total_jobs }}
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- REAL JOBS -->
+
+            <div class="col-md-3">
+
+                <div class="card border-0 shadow-sm metric-card h-100">
+
+                    <div class="card-body text-center p-4">
+
+                        <div style="font-size:45px;">
+                            ✅
+                        </div>
+
+                        <h6 class="text-muted mt-2">
+                            Real Jobs
+                        </h6>
+
+                        <h2 class="fw-bold text-success">
+                            {{ real_jobs }}
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FAKE JOBS -->
+
+            <div class="col-md-3">
+
+                <div class="card border-0 shadow-sm metric-card h-100">
+
+                    <div class="card-body text-center p-4">
+
+                        <div style="font-size:45px;">
+                            ⚠️
+                        </div>
+
+                        <h6 class="text-muted mt-2">
+                            Fake Jobs
+                        </h6>
+
+                        <h2 class="fw-bold text-danger">
+                            {{ fake_jobs }}
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SKIPPED -->
+
+            <div class="col-md-3">
+
+                <div class="card border-0 shadow-sm metric-card h-100">
+
+                    <div class="card-body text-center p-4">
+
+                        <div style="font-size:45px;">
+                            ⏭️
+                        </div>
+
+                        <h6 class="text-muted mt-2">
+                            Skipped Rows
+                        </h6>
+
+                        <h2 class="fw-bold text-secondary">
+                            {{ skipped_jobs }}
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =================================================
+             PREDICTION DISTRIBUTION
+        ================================================== -->
+
+        {% if total_tested > 0 %}
+
+        <div class="card border-0 shadow-sm main-card mb-5">
+
+            <div class="card-body p-4">
+
+                <h3 class="fw-bold mb-4">
+                    📈 Prediction Distribution
+                </h3>
+
+
+                <h6>
+                    REAL JOB - {{ real_percentage }}%
+                </h6>
+
+                <div
+                    class="progress mb-4"
+                    style="height:28px;"
+                >
+
+                    <div
+                        class="progress-bar bg-success"
+                        style="width: {{ real_percentage }}%;"
+                    >
+                        {{ real_percentage }}%
+                    </div>
+
+                </div>
+
+
+                <h6>
+                    FAKE JOB - {{ fake_percentage }}%
+                </h6>
+
+                <div
+                    class="progress"
+                    style="height:28px;"
+                >
+
+                    <div
+                        class="progress-bar bg-danger"
+                        style="width: {{ fake_percentage }}%;"
+                    >
+                        {{ fake_percentage }}%
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- =================================================
+             LABELED DATASET EVALUATION
+        ================================================== -->
+
+        {% if evaluation %}
+
+
+        <div class="alert alert-info">
+
+            <strong>
+                🧪 Labeled Dataset Detected:
+            </strong>
+
+            The uploaded CSV contains a valid
+            <code>fraudulent</code> column.
+
+            JobSafe AI compared the predictions
+            with the actual labels.
+
+        </div>
+
+
+        <h2 class="fw-bold mb-4">
+            Model Evaluation
+        </h2>
+
+
+        <div class="row g-4 mb-5">
+
+
+            <!-- ACCURACY -->
+
+            <div class="col-md-3">
+
+                <div class="card border-0 shadow-sm metric-card h-100">
+
+                    <div class="card-body text-center p-4">
+
+                        <h6 class="text-muted">
+                            Accuracy
+                        </h6>
+
+                        <h2 class="fw-bold text-primary">
+                            {{ evaluation.accuracy }}%
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRECISION -->
+
+            <div class="col-md-3">
+
+                <div class="card border-0 shadow-sm metric-card h-100">
+
+                    <div class="card-body text-center p-4">
+
+                        <h6 class="text-muted">
+                            Precision
+                        </h6>
+
+                        <h2 class="fw-bold text-primary">
+                            {{ evaluation.precision }}%
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RECALL -->
+
+            <div class="col-md-3">
+
+                <div class="card border-0 shadow-sm metric-card h-100">
+
+                    <div class="card-body text-center p-4">
+
+                        <h6 class="text-muted">
+                            Recall
+                        </h6>
+
+                        <h2 class="fw-bold text-success">
+                            {{ evaluation.recall }}%
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- F1 -->
+
+            <div class="col-md-3">
+
+                <div class="card border-0 shadow-sm metric-card h-100">
+
+                    <div class="card-body text-center p-4">
+
+                        <h6 class="text-muted">
+                            F1 Score
+                        </h6>
+
+                        <h2 class="fw-bold text-primary">
+                            {{ evaluation.f1 }}%
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =================================================
+             CONFUSION MATRIX
+        ================================================== -->
+
+        <div class="card border-0 shadow-sm main-card mb-5">
+
+            <div class="card-body p-4">
+
+                <h3 class="fw-bold mb-4">
+                    Confusion Matrix
+                </h3>
+
+
+                <div class="table-responsive">
+
+                    <table
+                        class="table table-bordered text-center align-middle"
+                    >
+
+                        <thead class="table-dark">
+
+                            <tr>
+
+                                <th>
+                                    Actual / Predicted
+                                </th>
+
+                                <th>
+                                    REAL JOB
+                                </th>
+
+                                <th>
+                                    FAKE JOB
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+
+                            <tr>
+
+                                <th class="table-light">
+                                    Actual REAL
+                                </th>
+
+                                <td class="text-success fw-bold">
+                                    {{ evaluation.tn }}
+                                </td>
+
+                                <td class="text-danger fw-bold">
+                                    {{ evaluation.fp }}
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <th class="table-light">
+                                    Actual FAKE
+                                </th>
+
+                                <td class="text-danger fw-bold">
+                                    {{ evaluation.fn }}
+                                </td>
+
+                                <td class="text-success fw-bold">
+                                    {{ evaluation.tp }}
+                                </td>
+
+                            </tr>
+
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        {% endif %}
+
+
+        <!-- =================================================
+             PREDICTION RESULTS TABLE
+        ================================================== -->
+
+        <div class="card border-0 shadow main-card">
+
+            <div class="card-body p-4">
+
+
+                <div
+                    class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4"
+                >
+
+                    <div>
+
+                        <h3 class="fw-bold mb-1">
+                            🔍 Prediction Results
+                        </h3>
+
+                        <p class="text-muted mb-0">
+
+                            Showing the first
+                            {{ displayed_count }}
+                            processed job(s).
+
+                        </p>
+
+                    </div>
+
+
+                    <a
+                        href="{{ url_for('download_batch_result', result_file=result_file) }}"
+                        class="btn btn-success"
+                    >
+                        ⬇️ Download Complete CSV
+                    </a>
+
+                </div>
+
+
+                {% if results %}
+
+
+                <div class="table-responsive">
+
+                    <table
+                        class="table table-bordered table-hover result-table"
+                    >
+
+                        <thead class="table-dark">
+
+                            <tr>
+
+                                <th>#</th>
+
+                                <th>
+                                    Job Title
+                                </th>
+
+                                <th>
+                                    Prediction
+                                </th>
+
+                                <th>
+                                    Fraud Probability
+                                </th>
+
+                                <th>
+                                    Real Probability
+                                </th>
+
+
+                                {% if evaluation %}
+
+                                <th>
+                                    Actual Label
+                                </th>
+
+                                <th>
+                                    Correct?
+                                </th>
+
+                                {% endif %}
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+
+                            {% for row in results %}
+
+                            <tr>
+
+
+                                <td>
+                                    {{ loop.index }}
+                                </td>
+
+
+                                <!-- JOB TITLE -->
+
+                                <td>
+
+                                    {% if row.title %}
+
+                                        {{ row.title }}
+
+                                    {% else %}
+
+                                        Not provided
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- PREDICTION -->
+
+                                <td>
+
+                                    {% if row.prediction == "FAKE JOB" %}
+
+                                        <span
+                                            class="badge bg-danger px-3 py-2 prediction-badge"
+                                        >
+                                            ⚠️ FAKE JOB
+                                        </span>
+
+                                    {% else %}
+
+                                        <span
+                                            class="badge bg-success px-3 py-2 prediction-badge"
+                                        >
+                                            ✅ REAL JOB
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- FRAUD PROBABILITY -->
+
+                                <td class="fw-bold text-danger">
+
+                                    {{ row.fraud_probability }}%
+
+                                </td>
+
+
+                                <!-- REAL PROBABILITY -->
+
+                                <td class="fw-bold text-success">
+
+                                    {{ row.real_probability }}%
+
+                                </td>
+
+
+                                {% if evaluation %}
+
+
+                                <!-- ACTUAL LABEL -->
+
+                                <td>
+
+                                    {% if row.actual_label == 1 %}
+
+                                        <span class="badge bg-danger">
+                                            FAKE
+                                        </span>
+
+                                    {% elif row.actual_label == 0 %}
+
+                                        <span class="badge bg-success">
+                                            REAL
+                                        </span>
+
+                                    {% else %}
+
+                                        -
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- CORRECT / WRONG -->
+
+                                <td>
+
+                                    {% if row.correct == true %}
+
+                                        <span class="text-success fw-bold">
+                                            ✅ Correct
+                                        </span>
+
+                                    {% elif row.correct == false %}
+
+                                        <span class="text-danger fw-bold">
+                                            ❌ Wrong
+                                        </span>
+
+                                    {% else %}
+
+                                        -
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                {% endif %}
+
+
+                            </tr>
+
+                            {% endfor %}
+
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                {% else %}
+
+
+                <div class="alert alert-warning">
+
+                    No valid jobs were available for prediction.
+
+                </div>
+
+
+                {% endif %}
+
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             IMPORTANT MODEL NOTE
+        ================================================== -->
+
+        <div class="alert alert-warning mt-4">
+
+            <strong>
+                ⚠️ Important:
+            </strong>
+
+            Batch predictions use the currently active
+            Improved Logistic Regression model.
+
+            Uploading this dataset does not retrain
+            or modify the model.
+
+        </div>
+
+
+        <!-- =================================================
+             NO LABEL INFORMATION
+        ================================================== -->
+
+        {% if not evaluation %}
+
+        <div class="alert alert-secondary">
+
+            <strong>
+                ℹ️ Accuracy Not Available:
+            </strong>
+
+            The uploaded dataset does not contain verified
+            <code>fraudulent</code>
+            labels.
+
+            Therefore the percentage of REAL and FAKE
+            predictions should not be interpreted as
+            model accuracy.
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- =================================================
+             ACTION BUTTONS
+        ================================================== -->
+
+        <div class="text-center mt-4">
+
+            <a
+                href="/batch_test"
+                class="btn btn-primary btn-lg me-2 mb-2"
+            >
+                📂 Test Another Dataset
+            </a>
+
+            <a
+                href="/dashboard"
+                class="btn btn-outline-dark btn-lg mb-2"
+            >
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="bg-dark text-white py-4">
+
+    <div class="container text-center">
+
+        <p class="mb-1">
+            JobSafe AI - Batch Dataset Testing
+        </p>
+
+        <small class="text-secondary">
+            Fake Job Detection Using Machine Learning & NLP
+        </small>
+
+    </div>
+
+</footer>
+
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+></script>
+
+
+</body>
+
+</html>

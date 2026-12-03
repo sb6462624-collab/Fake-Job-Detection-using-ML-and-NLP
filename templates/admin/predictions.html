@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Prediction Records - JobSafe AI Admin</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        body {
+            background: #f5f7fb;
+        }
+
+        .main-card {
+            border-radius: 18px;
+        }
+
+        .summary-card {
+            border-radius: 16px;
+        }
+
+        .prediction-table {
+            min-width: 1500px;
+        }
+
+        .prediction-table th,
+        .prediction-table td {
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        .search-box {
+            max-width: 400px;
+        }
+
+        .filter-box {
+            max-width: 220px;
+        }
+
+        .job-title-cell {
+            white-space: normal !important;
+            min-width: 220px;
+        }
+
+        .user-cell {
+            min-width: 160px;
+        }
+
+        .email-cell {
+            min-width: 220px;
+        }
+
+        .linkedin-btn {
+            background: #0a66c2;
+            border-color: #0a66c2;
+            color: white;
+        }
+
+        .linkedin-btn:hover {
+            background: #084f96;
+            border-color: #084f96;
+            color: white;
+        }
+
+        .report-btn {
+            background: #6f42c1;
+            border-color: #6f42c1;
+            color: white;
+        }
+
+        .report-btn:hover {
+            background: #59359c;
+            border-color: #59359c;
+            color: white;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+
+    <div class="container">
+
+        <a
+            class="navbar-brand fw-bold"
+            href="/admin"
+        >
+            🛡️ JobSafe AI Admin
+        </a>
+
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#adminNavbar"
+            aria-controls="adminNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+        >
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+
+        <div
+            class="collapse navbar-collapse"
+            id="adminNavbar"
+        >
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+
+                <li class="nav-item">
+                    <a
+                        class="nav-link"
+                        href="/"
+                    >
+                        Home
+                    </a>
+                </li>
+
+
+                <li class="nav-item">
+                    <a
+                        class="nav-link"
+                        href="/about"
+                    >
+                        About Us
+                    </a>
+                </li>
+
+
+                <li class="nav-item">
+                    <a
+                        class="nav-link"
+                        href="/register"
+                    >
+                        Register
+                    </a>
+                </li>
+
+
+                <li class="nav-item">
+                    <a
+                        class="nav-link"
+                        href="/predict"
+                    >
+                        Check Job
+                    </a>
+                </li>
+
+
+                <li class="nav-item">
+                    <a
+                        class="nav-link"
+                        href="/dashboard"
+                    >
+                        Dashboard
+                    </a>
+                </li>
+
+
+                <li class="nav-item">
+                    <a
+                        class="nav-link text-warning fw-bold"
+                        href="/admin"
+                    >
+                        Admin Account
+                    </a>
+                </li>
+
+
+                <li class="nav-item">
+                    <a
+                        class="nav-link"
+                        href="/admin/users"
+                    >
+                        Users
+                    </a>
+                </li>
+
+
+                <li class="nav-item">
+                    <a
+                        class="nav-link active"
+                        href="/admin/predictions"
+                    >
+                        Predictions
+                    </a>
+                </li>
+
+
+                <li class="nav-item ms-lg-2">
+                    <a
+                        class="btn btn-danger"
+                        href="/logout"
+                    >
+                        Logout
+                    </a>
+                </li>
+
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<section class="py-5 bg-white">
+
+    <div class="container">
+
+        <div class="text-center">
+
+            <span class="badge bg-dark mb-3">
+                ADMIN PREDICTION MONITORING
+            </span>
+
+
+            <h1 class="fw-bold">
+                Prediction Records
+            </h1>
+
+
+            <p class="lead text-muted">
+
+                Review, search and filter all fake and real job
+                predictions, LinkedIn verification links
+                and downloadable PDF reports.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<section class="py-5">
+
+    <div class="container">
+
+
+        {% if predictions %}
+
+
+        <!-- =================================================
+             SUMMARY CARDS
+        ================================================== -->
+
+        <div class="row g-4 mb-4">
+
+
+            <div class="col-md-4">
+
+                <div class="card border-0 shadow-sm summary-card">
+
+                    <div class="card-body text-center p-4">
+
+                        <div style="font-size:45px;">
+                            📊
+                        </div>
+
+
+                        <h6 class="text-muted mt-2">
+                            Total Prediction Records
+                        </h6>
+
+
+                        <h2 class="fw-bold text-primary">
+                            {{ predictions|length }}
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="card border-0 shadow-sm summary-card">
+
+                    <div class="card-body text-center p-4">
+
+                        <div style="font-size:45px;">
+                            👤
+                        </div>
+
+
+                        <h6 class="text-muted mt-2">
+                            Latest User
+                        </h6>
+
+
+                        <h5 class="fw-bold">
+
+                            {% if predictions[0]["user_name"] %}
+
+                                {{ predictions[0]["user_name"] }}
+
+                            {% else %}
+
+                                Unknown User
+
+                            {% endif %}
+
+                        </h5>
+
+
+                        <small class="text-muted">
+
+                            {% if predictions[0]["user_email"] %}
+
+                                {{ predictions[0]["user_email"] }}
+
+                            {% else %}
+
+                                Email unavailable
+
+                            {% endif %}
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="card border-0 shadow-sm summary-card">
+
+                    <div class="card-body text-center p-4">
+
+                        <div style="font-size:45px;">
+
+                            {% if predictions[0]["prediction"] == "FAKE JOB" %}
+
+                                ⚠️
+
+                            {% else %}
+
+                                ✅
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <h6 class="text-muted mt-2">
+                            Latest Prediction
+                        </h6>
+
+
+                        {% if predictions[0]["prediction"] == "FAKE JOB" %}
+
+                            <span class="badge bg-danger fs-6 px-3 py-2">
+                                ⚠️ FAKE JOB
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-success fs-6 px-3 py-2">
+                                ✅ REAL JOB
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             PREDICTION RECORD TABLE
+        ================================================== -->
+
+        <div class="card border-0 shadow main-card">
+
+            <div class="card-body p-4">
+
+
+                <div
+                    class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3"
+                >
+
+                    <div>
+
+                        <h3 class="fw-bold mb-1">
+                            All Prediction Records
+                        </h3>
+
+
+                        <p class="text-muted mb-0">
+                            System-wide prediction results stored in SQLite.
+                        </p>
+
+                    </div>
+
+
+                    <a
+                        href="/admin"
+                        class="btn btn-outline-dark"
+                    >
+                        ← Back to Admin Dashboard
+                    </a>
+
+                </div>
+
+
+                <!-- =================================================
+                     SEARCH AND FILTER
+                ================================================== -->
+
+                <div class="row g-3 mb-4">
+
+
+                    <div class="col-lg-6">
+
+                        <label
+                            for="predictionSearch"
+                            class="form-label fw-semibold"
+                        >
+                            🔍 Search Predictions
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="predictionSearch"
+                            class="form-control search-box"
+                            placeholder="Search user, email, job title or LinkedIn..."
+                            onkeyup="filterPredictions()"
+                        >
+
+                    </div>
+
+
+                    <div class="col-lg-4">
+
+                        <label
+                            for="predictionFilter"
+                            class="form-label fw-semibold"
+                        >
+                            🎯 Prediction Type
+                        </label>
+
+
+                        <select
+                            id="predictionFilter"
+                            class="form-select filter-box"
+                            onchange="filterPredictions()"
+                        >
+
+                            <option value="all">
+                                All Predictions
+                            </option>
+
+                            <option value="fake job">
+                                ⚠️ Fake Jobs
+                            </option>
+
+                            <option value="real job">
+                                ✅ Real Jobs
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-lg-2 d-flex align-items-end">
+
+                        <button
+                            type="button"
+                            class="btn btn-outline-secondary"
+                            onclick="clearFilters()"
+                        >
+                            Clear
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     RESULT COUNT
+                ================================================== -->
+
+                <div class="alert alert-light border mb-4">
+
+                    Showing
+
+                    <strong id="visibleCount">
+                        {{ predictions|length }}
+                    </strong>
+
+                    of
+
+                    <strong>
+                        {{ predictions|length }}
+                    </strong>
+
+                    prediction records.
+
+                </div>
+
+
+                <!-- =================================================
+                     TABLE
+                ================================================== -->
+
+                <div class="table-responsive">
+
+                    <table
+                        class="table table-bordered table-hover align-middle prediction-table"
+                        id="predictionTable"
+                    >
+
+                        <thead class="table-dark">
+
+                            <tr>
+
+                                <th>#</th>
+
+                                <th>User</th>
+
+                                <th>Email</th>
+
+                                <th>Job Title</th>
+
+                                <th>Prediction</th>
+
+                                <th>Fraud Probability</th>
+
+                                <th>Real Probability</th>
+
+                                <th>LinkedIn</th>
+
+                                <th>PDF Report</th>
+
+                                <th>Date</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for prediction in predictions %}
+
+                            <tr
+                                class="prediction-row"
+                                data-prediction="{{ prediction['prediction']|lower }}"
+                            >
+
+
+                                <td>
+                                    {{ loop.index }}
+                                </td>
+
+
+                                <td class="fw-semibold user-cell">
+
+                                    {% if prediction["user_name"] %}
+
+                                        👤 {{ prediction["user_name"] }}
+
+                                    {% else %}
+
+                                        Unknown User
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <td class="email-cell">
+
+                                    {% if prediction["user_email"] %}
+
+                                        {{ prediction["user_email"] }}
+
+                                    {% else %}
+
+                                        Not Available
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <td class="fw-semibold job-title-cell">
+
+                                    {% if prediction["title"] %}
+
+                                        {{ prediction["title"] }}
+
+                                    {% else %}
+
+                                        Not Provided
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <td>
+
+                                    {% if prediction["prediction"] == "FAKE JOB" %}
+
+                                        <span class="badge bg-danger px-3 py-2">
+                                            ⚠️ FAKE JOB
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="badge bg-success px-3 py-2">
+                                            ✅ REAL JOB
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <td>
+
+                                    <div class="fw-bold text-danger mb-1">
+
+                                        {{ prediction["fraud_probability"] }}%
+
+                                    </div>
+
+
+                                    <div
+                                        class="progress"
+                                        style="height:8px; min-width:120px;"
+                                    >
+
+                                        <div
+                                            class="progress-bar bg-danger"
+                                            style="width: {{ prediction['fraud_probability'] }}%;"
+                                        >
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+
+                                <td>
+
+                                    <div class="fw-bold text-success mb-1">
+
+                                        {{ prediction["real_probability"] }}%
+
+                                    </div>
+
+
+                                    <div
+                                        class="progress"
+                                        style="height:8px; min-width:120px;"
+                                    >
+
+                                        <div
+                                            class="progress-bar bg-success"
+                                            style="width: {{ prediction['real_probability'] }}%;"
+                                        >
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+
+                                <td>
+
+                                    {% if prediction["linkedin_url"] %}
+
+                                        <a
+                                            href="{{ prediction['linkedin_url'] }}"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="btn btn-sm linkedin-btn"
+                                        >
+                                            🔗 Open LinkedIn
+                                        </a>
+
+                                    {% else %}
+
+                                        <span class="badge bg-secondary">
+                                            Not Provided
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <td>
+
+                                    <a
+                                        href="{{ url_for('download_report', prediction_id=prediction['id']) }}"
+                                        class="btn btn-sm report-btn"
+                                    >
+                                        📄 Download Report
+                                    </a>
+
+                                </td>
+
+
+                                <td>
+
+                                    {{ prediction["created_at"] }}
+
+                                </td>
+
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div
+                    id="noPredictionResults"
+                    class="alert alert-info mt-3 d-none"
+                >
+
+                    No matching prediction records found.
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             INFORMATION
+        ================================================== -->
+
+        <div class="alert alert-secondary mt-4">
+
+            <strong>
+                📄 PDF Prediction Reports:
+            </strong>
+
+            Admin can download a PDF report for any prediction record.
+
+            Each report contains the saved prediction,
+            fraud and real-job probabilities,
+            user information,
+            submitted job details,
+            LinkedIn information,
+            fraud indicators and verification guidance.
+
+        </div>
+
+
+        <div class="alert alert-primary mt-3">
+
+            <strong>
+                🔗 LinkedIn Verification:
+            </strong>
+
+            When a LinkedIn URL is provided by a user,
+            the Admin can open it from this page for manual verification.
+
+            LinkedIn information does not directly change the
+            Machine Learning REAL JOB / FAKE JOB prediction.
+
+        </div>
+
+
+        <div class="alert alert-info mt-3">
+
+            <strong>
+                🤖 Model Information:
+            </strong>
+
+            JobSafe AI uses the trained Machine Learning model
+            to classify submitted job advertisements as either
+
+            <strong>
+                REAL JOB
+            </strong>
+
+            or
+
+            <strong>
+                FAKE JOB
+            </strong>.
+
+        </div>
+
+
+        <div class="alert alert-warning mt-3">
+
+            <strong>
+                ⚠️ Admin Reminder:
+            </strong>
+
+            Prediction results are screening information.
+
+            A LinkedIn profile alone does not prove that
+            a job advertisement is legitimate.
+
+            Suspicious advertisements should also be verified
+            through official company or organization websites
+            and trusted recruitment sources.
+
+        </div>
+
+
+        {% else %}
+
+
+        <!-- =================================================
+             EMPTY STATE
+        ================================================== -->
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-7">
+
+                <div class="card border-0 shadow-sm main-card">
+
+                    <div class="card-body text-center p-5">
+
+                        <div style="font-size:80px;">
+                            📊
+                        </div>
+
+
+                        <h2 class="fw-bold mt-3">
+                            No Predictions Found
+                        </h2>
+
+
+                        <p class="text-muted">
+                            No prediction records are currently available.
+                        </p>
+
+
+                        <a
+                            href="/admin"
+                            class="btn btn-primary"
+                        >
+                            Back to Admin Dashboard
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="bg-dark text-white py-4">
+
+    <div class="container text-center">
+
+        <p class="mb-1">
+            JobSafe AI - Prediction Monitoring
+        </p>
+
+
+        <small class="text-secondary">
+            Fake Job Detection Using Machine Learning & NLP
+        </small>
+
+    </div>
+
+</footer>
+
+
+<!-- =====================================================
+     SEARCH AND FILTER JAVASCRIPT
+===================================================== -->
+
+<script>
+
+    function filterPredictions() {
+
+        const searchInput =
+            document.getElementById(
+                "predictionSearch"
+            );
+
+
+        const filterInput =
+            document.getElementById(
+                "predictionFilter"
+            );
+
+
+        const searchValue =
+            searchInput.value
+                .toLowerCase()
+                .trim();
+
+
+        const filterValue =
+            filterInput.value
+                .toLowerCase();
+
+
+        const rows =
+            document.querySelectorAll(
+                ".prediction-row"
+            );
+
+
+        let visibleRows = 0;
+
+
+        rows.forEach(
+            function(row) {
+
+
+                const rowText =
+                    row.innerText
+                        .toLowerCase();
+
+
+                const predictionType =
+                    row.getAttribute(
+                        "data-prediction"
+                    );
+
+
+                const matchesSearch =
+                    rowText.includes(
+                        searchValue
+                    );
+
+
+                const matchesFilter =
+                    filterValue === "all" ||
+                    predictionType === filterValue;
+
+
+                if (
+                    matchesSearch &&
+                    matchesFilter
+                ) {
+
+                    row.style.display = "";
+
+                    visibleRows++;
+
+                } else {
+
+                    row.style.display = "none";
+
+                }
+
+            }
+        );
+
+
+        document.getElementById(
+            "visibleCount"
+        ).innerText = visibleRows;
+
+
+        const noResults =
+            document.getElementById(
+                "noPredictionResults"
+            );
+
+
+        if (visibleRows === 0) {
+
+            noResults.classList.remove(
+                "d-none"
+            );
+
+        } else {
+
+            noResults.classList.add(
+                "d-none"
+            );
+
+        }
+
+    }
+
+
+    function clearFilters() {
+
+        document.getElementById(
+            "predictionSearch"
+        ).value = "";
+
+
+        document.getElementById(
+            "predictionFilter"
+        ).value = "all";
+
+
+        filterPredictions();
+
+    }
+
+</script>
+
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,33 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Secret files
+.env
+.jobsafe_secret_key
+
+# Database
+database/*.db
+
+# Backup folders
+BATCH_FEATURE_FINAL_BACKUP/
+NAVIGATION_FINAL_BACKUP/
+app_backup*.py
+app_BEFORE_*.py
+*_BACKUP*
+*.BACKUP*
+
+# Private reports
+reports/batch_results/
+
+# Git
+.git/
+
+# Large datasets - keep locally, do not upload to GitHub
+dataset/linkedin_124k/postings.csv
+dataset/linkedin_124k/linkedin_jobs_predictions.csv
+dataset/linkedin_124k/linkedin_jobs_improved_predictions.csv
+dataset/linkedin_124k/linkedin_jobs_prepared.csv
+dataset/cleaned_fake_job_postings.csv

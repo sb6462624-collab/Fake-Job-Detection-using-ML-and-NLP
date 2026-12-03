@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Batch Dataset Testing - JobSafe AI</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+        body {
+            background: #f5f7fb;
+        }
+
+        .main-card {
+            border-radius: 18px;
+        }
+
+        .upload-box {
+            border: 2px dashed #0d6efd;
+            border-radius: 16px;
+            background: #f8fbff;
+            padding: 35px;
+        }
+
+        .feature-card {
+            border-radius: 16px;
+        }
+
+        .upload-icon {
+            font-size: 70px;
+        }
+
+        code {
+            color: #d63384;
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+
+    <div class="container">
+
+        <a
+            class="navbar-brand fw-bold"
+            href="/"
+        >
+            🛡️ JobSafe AI
+        </a>
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbar"
+            aria-controls="navbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+        >
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+
+        <div
+            class="collapse navbar-collapse"
+            id="navbar"
+        >
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a
+                        class="nav-link"
+                        href="/"
+                    >
+                        Home
+                    </a>
+                </li>
+
+
+                <li class="nav-item">
+                    <a
+                        class="nav-link"
+                        href="/about"
+                    >
+                        About Us
+                    </a>
+                </li>
+
+
+                <li class="nav-item">
+                    <a
+                        class="nav-link"
+                        href="/register"
+                    >
+                        Register
+                    </a>
+                </li>
+
+
+                <li class="nav-item">
+                    <a
+                        class="nav-link"
+                        href="/predict"
+                    >
+                        Check Job
+                    </a>
+                </li>
+
+
+                <li class="nav-item">
+                    <a
+                        class="nav-link active"
+                        href="/dashboard"
+                    >
+                        Dashboard
+                    </a>
+                </li>
+
+
+                <li class="nav-item">
+                    <a
+                        class="nav-link text-warning fw-bold"
+                        href="/admin"
+                    >
+                        Admin Account
+                    </a>
+                </li>
+
+
+                <li class="nav-item ms-lg-2">
+                    <a
+                        class="btn btn-danger"
+                        href="/logout"
+                    >
+                        Logout
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<section class="py-5 bg-white">
+
+    <div class="container">
+
+        <div class="text-center">
+
+            <span class="badge bg-primary mb-3">
+                BATCH MACHINE LEARNING TESTING
+            </span>
+
+            <h1 class="fw-bold">
+                📂 Batch Dataset Testing
+            </h1>
+
+            <p class="lead text-muted">
+                Upload a CSV file containing multiple job advertisements
+                and analyze them using JobSafe AI.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-9">
+
+
+                <!-- ERROR MESSAGE -->
+
+                {% if error %}
+
+                <div class="alert alert-danger">
+
+                    <strong>⚠️ Error:</strong>
+                    {{ error }}
+
+                </div>
+
+                {% endif %}
+
+
+                <!-- =====================================================
+                     CSV UPLOAD
+                ===================================================== -->
+
+                <div class="card border-0 shadow main-card mb-4">
+
+                    <div class="card-body p-4 p-md-5">
+
+                        <div class="text-center mb-4">
+
+                            <div class="upload-icon">
+                                📂
+                            </div>
+
+                            <h2 class="fw-bold mt-3">
+                                Upload Job Dataset
+                            </h2>
+
+                            <p class="text-muted">
+                                Select a CSV file containing job advertisements.
+                            </p>
+
+                        </div>
+
+
+                        <form
+                            method="POST"
+                            action="/batch_test"
+                            enctype="multipart/form-data"
+                        >
+
+                            <div class="upload-box text-center">
+
+                                <label
+                                    for="dataset"
+                                    class="form-label fw-bold fs-5"
+                                >
+                                    Select CSV File
+                                </label>
+
+                                <input
+                                    type="file"
+                                    id="dataset"
+                                    name="dataset"
+                                    class="form-control form-control-lg mt-3"
+                                    accept=".csv,text/csv"
+                                    required
+                                >
+
+                                <div class="text-muted mt-3">
+                                    Only CSV files are accepted.
+                                </div>
+
+                            </div>
+
+
+                            <div class="d-grid mt-4">
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-primary btn-lg"
+                                >
+                                    🤖 Analyze Dataset
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =====================================================
+                     SUPPORTED CSV COLUMNS
+                ===================================================== -->
+
+                <div class="card border-0 shadow-sm main-card mb-4">
+
+                    <div class="card-body p-4">
+
+                        <h3 class="fw-bold mb-3">
+                            📋 Supported CSV Columns
+                        </h3>
+
+                        <p class="text-muted">
+                            Your CSV can contain the following job fields:
+                        </p>
+
+
+                        <div class="table-responsive">
+
+                            <table class="table table-bordered align-middle">
+
+                                <thead class="table-dark">
+
+                                    <tr>
+                                        <th>Column</th>
+                                        <th>Purpose</th>
+                                        <th>Required?</th>
+                                    </tr>
+
+                                </thead>
+
+
+                                <tbody>
+
+                                    <tr>
+                                        <td>
+                                            <code>title</code>
+                                        </td>
+
+                                        <td>
+                                            Job title
+                                        </td>
+
+                                        <td>
+                                            Recommended
+                                        </td>
+                                    </tr>
+
+
+                                    <tr>
+                                        <td>
+                                            <code>company_profile</code>
+                                        </td>
+
+                                        <td>
+                                            Company information
+                                        </td>
+
+                                        <td>
+                                            Optional
+                                        </td>
+                                    </tr>
+
+
+                                    <tr>
+                                        <td>
+                                            <code>description</code>
+                                        </td>
+
+                                        <td>
+                                            Job description
+                                        </td>
+
+                                        <td>
+                                            Recommended
+                                        </td>
+                                    </tr>
+
+
+                                    <tr>
+                                        <td>
+                                            <code>requirements</code>
+                                        </td>
+
+                                        <td>
+                                            Job requirements
+                                        </td>
+
+                                        <td>
+                                            Optional
+                                        </td>
+                                    </tr>
+
+
+                                    <tr>
+                                        <td>
+                                            <code>benefits</code>
+                                        </td>
+
+                                        <td>
+                                            Job benefits
+                                        </td>
+
+                                        <td>
+                                            Optional
+                                        </td>
+                                    </tr>
+
+
+                                    <tr>
+                                        <td>
+                                            <code>fraudulent</code>
+                                        </td>
+
+                                        <td>
+                                            Actual label:
+                                            0 = Real,
+                                            1 = Fake
+                                        </td>
+
+                                        <td>
+                                            Optional
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =====================================================
+                     DATASET TYPES
+                ===================================================== -->
+
+                <div class="row g-4 mb-4">
+
+
+                    <!-- UNLABELED DATASET -->
+
+                    <div class="col-md-6">
+
+                        <div class="card border-0 shadow-sm h-100 feature-card">
+
+                            <div class="card-body p-4">
+
+                                <div style="font-size:45px;">
+                                    🔍
+                                </div>
+
+                                <h4 class="fw-bold mt-3">
+                                    Unlabeled Dataset
+                                </h4>
+
+                                <p class="text-muted">
+
+                                    If your CSV does not contain a
+                                    <code>fraudulent</code> column,
+                                    JobSafe AI will predict each job
+                                    as REAL JOB or FAKE JOB.
+
+                                </p>
+
+                                <p class="mb-0">
+
+                                    You will receive prediction counts,
+                                    fraud probabilities and downloadable
+                                    results.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LABELED DATASET -->
+
+                    <div class="col-md-6">
+
+                        <div class="card border-0 shadow-sm h-100 feature-card">
+
+                            <div class="card-body p-4">
+
+                                <div style="font-size:45px;">
+                                    📊
+                                </div>
+
+                                <h4 class="fw-bold mt-3">
+                                    Labeled Dataset
+                                </h4>
+
+                                <p class="text-muted">
+
+                                    If your CSV contains a
+                                    <code>fraudulent</code> column
+                                    containing 0 and 1 labels,
+                                    JobSafe AI can evaluate the model.
+
+                                </p>
+
+                                <p class="mb-0">
+
+                                    Accuracy, Precision, Recall and
+                                    F1 Score can also be calculated.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =====================================================
+                     HOW BATCH TESTING WORKS
+                ===================================================== -->
+
+                <div class="card border-0 shadow-sm main-card mb-4">
+
+                    <div class="card-body p-4">
+
+                        <h3 class="fw-bold mb-4">
+                            ⚙️ How Batch Testing Works
+                        </h3>
+
+
+                        <div class="row g-3 text-center">
+
+
+                            <div class="col-md">
+
+                                <div class="border rounded p-3 h-100">
+
+                                    <div style="font-size:35px;">
+                                        📂
+                                    </div>
+
+                                    <strong>
+                                        Upload CSV
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="col-md">
+
+                                <div class="border rounded p-3 h-100">
+
+                                    <div style="font-size:35px;">
+                                        🧹
+                                    </div>
+
+                                    <strong>
+                                        NLP Processing
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="col-md">
+
+                                <div class="border rounded p-3 h-100">
+
+                                    <div style="font-size:35px;">
+                                        🔢
+                                    </div>
+
+                                    <strong>
+                                        TF-IDF
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="col-md">
+
+                                <div class="border rounded p-3 h-100">
+
+                                    <div style="font-size:35px;">
+                                        🤖
+                                    </div>
+
+                                    <strong>
+                                        ML Prediction
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="col-md">
+
+                                <div class="border rounded p-3 h-100">
+
+                                    <div style="font-size:35px;">
+                                        📊
+                                    </div>
+
+                                    <strong>
+                                        Results
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =====================================================
+                     IMPORTANT NOTE
+                ===================================================== -->
+
+                <div class="alert alert-warning">
+
+                    <strong>
+                        ⚠️ Important:
+                    </strong>
+
+                    Batch testing uses the currently active
+                    Improved Logistic Regression model.
+
+                    Uploading a CSV does not retrain or modify
+                    the Machine Learning model.
+
+                </div>
+
+
+                <!-- BACK BUTTON -->
+
+                <div class="text-center mt-4">
+
+                    <a
+                        href="/dashboard"
+                        class="btn btn-outline-dark btn-lg"
+                    >
+                        ← Back to Dashboard
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="bg-dark text-white py-4">
+
+    <div class="container text-center">
+
+        <p class="mb-1">
+            JobSafe AI - Batch Dataset Testing
+        </p>
+
+        <small class="text-secondary">
+            Fake Job Detection Using Machine Learning & NLP
+        </small>
+
+    </div>
+
+</footer>
+
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+></script>
+
+
+</body>
+
+</html>

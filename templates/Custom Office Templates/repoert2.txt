@@ -1,0 +1,52 @@
+data from Kaggle 
+1 dataset is completed
+2 notebooks is completed
+3 app
+app.py
+http://127.0.0.1:5000
+output Fake Job Detection
+Application is running successfully!
+
+4
+Fake_job_detection/
+│
+├── app/
+│   └── app.py                 ✅
+│
+├── templates/
+│   ├── index.html             ✅
+│   └── result.html            ✅
+│
+├── models/
+│   ├── tfidf_vectorizer.pkl   ✅
+│   ├── feature_selector.pkl   ✅
+│   └── fake_job_model.pkl     ✅
+│
+├── dataset/
+├── notebooks/
+├── results/
+└── src/
+
+5 Kaggle Dataset
+      ↓
+Data Analysis
+      ↓
+Text Preprocessing
+      ↓
+TF-IDF (81,471 features)
+      ↓
+Class Imbalance Handling
+(SMOTE + ADASYN)
+      ↓
+Chi-Square Feature Selection
+(400 features)
+      ↓
+Multiple ML Models
+      ↓
+Model Comparison
+      ↓
+MLP Selected
+      ↓
+Flask Web Application
+      ↓
+REAL / FAKE + Confidence

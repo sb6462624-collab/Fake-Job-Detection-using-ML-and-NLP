@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Prediction Result - JobSafe AI</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    <style>
+
+        body {
+            background: #f5f7fb;
+        }
+
+        .result-card {
+            border-radius: 18px;
+        }
+
+        .linkedin-card {
+            border-left: 5px solid #0a66c2;
+            border-radius: 15px;
+        }
+
+        .linkedin-button {
+            background: #0a66c2;
+            border-color: #0a66c2;
+            color: white;
+        }
+
+        .linkedin-button:hover {
+            background: #084f96;
+            border-color: #084f96;
+            color: white;
+        }
+
+        .report-card {
+            border-left: 5px solid #6f42c1;
+            border-radius: 15px;
+        }
+
+        .report-button {
+            background: #6f42c1;
+            border-color: #6f42c1;
+            color: white;
+        }
+
+        .report-button:hover {
+            background: #59359c;
+            border-color: #59359c;
+            color: white;
+        }
+
+        .email-card {
+            border-left: 5px solid #198754;
+            border-radius: 15px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+
+    <div class="container">
+
+        <a
+            class="navbar-brand fw-bold"
+            href="/"
+        >
+            🛡️ JobSafe AI
+        </a>
+
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbar"
+            aria-controls="navbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+        >
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+
+        <div
+            class="collapse navbar-collapse"
+            id="navbar"
+        >
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link"
+                        href="/"
+                    >
+                        Home
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link"
+                        href="/about"
+                    >
+                        About Us
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link"
+                        href="/register"
+                    >
+                        Register
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link active"
+                        href="/predict"
+                    >
+                        Check Job
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link"
+                        href="/dashboard"
+                    >
+                        Dashboard
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link text-warning fw-bold"
+                        href="/admin"
+                    >
+                        Admin Account
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item ms-lg-2">
+
+                    <a
+                        class="btn btn-danger"
+                        href="/logout"
+                    >
+                        Logout
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- =====================================================
+     RESULT SECTION
+===================================================== -->
+
+<section class="py-5 bg-light min-vh-100">
+
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-9">
+
+
+                <!-- =================================================
+                     MAIN RESULT
+                ================================================== -->
+
+                <div class="card border-0 shadow-lg mb-4 result-card">
+
+                    <div class="card-body p-4 p-md-5 text-center">
+
+
+                        {% if result.label == "FAKE JOB" %}
+
+
+                            <div class="display-1 mb-3">
+                                ⚠️
+                            </div>
+
+
+                            <h1 class="fw-bold text-danger">
+                                FAKE JOB
+                            </h1>
+
+
+                            <p class="lead text-muted">
+
+                                This job posting appears suspicious
+                                based on the Machine Learning analysis.
+
+                            </p>
+
+
+                        {% else %}
+
+
+                            <div class="display-1 mb-3">
+                                ✅
+                            </div>
+
+
+                            <h1 class="fw-bold text-success">
+                                REAL JOB
+                            </h1>
+
+
+                            <p class="lead text-muted">
+
+                                This job posting appears more likely
+                                to be legitimate based on the
+                                Machine Learning analysis.
+
+                            </p>
+
+
+                        {% endif %}
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     PROBABILITY CARDS
+                ================================================== -->
+
+                <div class="row g-4 mb-4">
+
+
+                    <div class="col-md-6">
+
+                        <div class="card border-0 shadow-sm h-100 result-card">
+
+                            <div class="card-body text-center p-4">
+
+                                <h5 class="text-muted">
+                                    Fraud Probability
+                                </h5>
+
+
+                                <h2 class="fw-bold text-danger">
+
+                                    {{ result.fraud_probability }}%
+
+                                </h2>
+
+
+                                <div
+                                    class="progress mt-3"
+                                    style="height:25px;"
+                                >
+
+                                    <div
+                                        class="progress-bar bg-danger"
+                                        role="progressbar"
+                                        style="width: {{ result.fraud_probability }}%;"
+                                    >
+
+                                        {{ result.fraud_probability }}%
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <div class="card border-0 shadow-sm h-100 result-card">
+
+                            <div class="card-body text-center p-4">
+
+                                <h5 class="text-muted">
+                                    Real Job Probability
+                                </h5>
+
+
+                                <h2 class="fw-bold text-success">
+
+                                    {{ result.real_probability }}%
+
+                                </h2>
+
+
+                                <div
+                                    class="progress mt-3"
+                                    style="height:25px;"
+                                >
+
+                                    <div
+                                        class="progress-bar bg-success"
+                                        role="progressbar"
+                                        style="width: {{ result.real_probability }}%;"
+                                    >
+
+                                        {{ result.real_probability }}%
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     PREDICTION SUMMARY
+                ================================================== -->
+
+                <div class="card border-0 shadow-sm mb-4 result-card">
+
+                    <div class="card-body p-4">
+
+                        <h4 class="fw-bold mb-3">
+                            Prediction Summary
+                        </h4>
+
+
+                        {% if result.label == "FAKE JOB" %}
+
+
+                            <div class="alert alert-danger mb-0">
+
+                                <strong>
+                                    ⚠️ Fake Job Detected:
+                                </strong>
+
+                                The Machine Learning model detected
+                                patterns associated with fraudulent
+                                job advertisements.
+
+                                Verify the employer carefully before
+                                applying or sharing personal information.
+
+                            </div>
+
+
+                        {% else %}
+
+
+                            <div class="alert alert-success mb-0">
+
+                                <strong>
+                                    ✅ Real Job Detected:
+                                </strong>
+
+                                The Machine Learning model found this
+                                posting more likely to be legitimate.
+
+                                However, always verify the employer before
+                                sharing sensitive information.
+
+                            </div>
+
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     EMAIL ALERT
+                ================================================== -->
+
+                {% if result.label == "FAKE JOB" and email_sent %}
+
+                <div class="card border-0 shadow-sm mb-4 email-card">
+
+                    <div class="card-body p-4">
+
+                        <div class="alert alert-success mb-0">
+
+                            <h4 class="fw-bold mb-2">
+                                📧 Warning Email Sent Successfully
+                            </h4>
+
+
+                            <p class="mb-1">
+
+                                A fake-job warning email has been sent
+                                to your registered email address.
+
+                            </p>
+
+
+                            <small>
+
+                                Please check your inbox.
+
+                                If you do not see the message immediately,
+                                also check your Spam or Promotions folder.
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+
+                <!-- =================================================
+                     PDF REPORT
+                ================================================== -->
+
+                <div class="card border-0 shadow-sm mb-4 report-card">
+
+                    <div class="card-body p-4">
+
+                        <div
+                            class="d-flex justify-content-between align-items-center flex-wrap gap-3"
+                        >
+
+                            <div>
+
+                                <h4 class="fw-bold mb-2">
+                                    📄 Prediction Report
+                                </h4>
+
+
+                                <p class="text-muted mb-1">
+
+                                    Download a PDF copy of this prediction
+                                    for your records or project demonstration.
+
+                                </p>
+
+
+                                <small class="text-muted">
+
+                                    The report contains the saved prediction,
+                                    probabilities, job information,
+                                    LinkedIn verification URL,
+                                    fraud indicators and safety guidance.
+
+                                </small>
+
+                            </div>
+
+
+                            <div>
+
+                                <a
+                                    href="{{ url_for('download_report', prediction_id=prediction_id) }}"
+                                    class="btn report-button btn-lg"
+                                >
+                                    📄 Download PDF Report
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     LINKEDIN VERIFICATION
+                ================================================== -->
+
+                <div class="card border-0 shadow-sm mb-4 linkedin-card">
+
+                    <div class="card-body p-4">
+
+                        <div
+                            class="d-flex justify-content-between align-items-center flex-wrap gap-3"
+                        >
+
+                            <div>
+
+                                <h4 class="fw-bold mb-2">
+                                    🔗 LinkedIn Verification
+                                </h4>
+
+
+                                {% if linkedin_url %}
+
+                                    <p class="text-muted mb-2">
+
+                                        A LinkedIn profile was provided
+                                        with this job advertisement.
+
+                                        You can open it to manually verify
+                                        the person's employer, position,
+                                        company or organization information.
+
+                                    </p>
+
+
+                                    <small class="text-muted">
+
+                                        LinkedIn is used only as an
+                                        additional verification source.
+
+                                        It does not change the Machine
+                                        Learning prediction.
+
+                                    </small>
+
+
+                                {% else %}
+
+
+                                    <p class="text-muted mb-0">
+
+                                        No LinkedIn profile or company
+                                        LinkedIn URL was provided for
+                                        this job advertisement.
+
+                                    </p>
+
+
+                                {% endif %}
+
+                            </div>
+
+
+                            {% if linkedin_url %}
+
+                            <div>
+
+                                <a
+                                    href="{{ linkedin_url }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="btn linkedin-button btn-lg"
+                                >
+                                    🔗 Open LinkedIn Profile
+                                </a>
+
+                            </div>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        {% if linkedin_url %}
+
+                        <div class="alert alert-warning mt-4 mb-0">
+
+                            <strong>
+                                ⚠️ Important:
+                            </strong>
+
+                            A LinkedIn profile does not automatically
+                            prove that a job advertisement is legitimate.
+
+                            Compare the LinkedIn information with the
+                            official organization website and other
+                            trusted sources.
+
+                        </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     FRAUD INDICATORS
+                ================================================== -->
+
+                <div class="card border-0 shadow-sm mb-4 result-card">
+
+                    <div class="card-body p-4">
+
+                        <h4 class="fw-bold mb-3">
+                            Fraud Indicators Detected
+                        </h4>
+
+
+                        {% if result.fraud_indicators %}
+
+
+                        <p class="text-muted">
+
+                            The system detected
+
+                            <strong>
+                                {{ result.indicator_count }}
+                            </strong>
+
+                            fraud-related indicator(s)
+                            in this job posting.
+
+                        </p>
+
+
+                        <div class="row g-2">
+
+                            {% for indicator in result.fraud_indicators %}
+
+                            <div class="col-md-6">
+
+                                <div class="alert alert-warning mb-2">
+
+                                    ⚠️
+
+                                    <strong>
+                                        {{ indicator }}
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                            {% endfor %}
+
+                        </div>
+
+
+                        <div class="alert alert-danger mt-4 mb-0">
+
+                            <strong>
+                                Warning:
+                            </strong>
+
+                            These indicators are commonly associated
+                            with suspicious job advertisements.
+
+                            They do not automatically prove that the
+                            job is fraudulent.
+
+                            Verify the employer before paying fees,
+                            sending money, sharing bank details or
+                            providing sensitive personal information.
+
+                        </div>
+
+
+                        {% else %}
+
+
+                        <div class="alert alert-success mb-0">
+
+                            ✅ No common fraud-related keyword
+                            indicators were detected in this
+                            job posting.
+
+                        </div>
+
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     SUBMITTED JOB INFORMATION
+                ================================================== -->
+
+                <div class="card border-0 shadow-sm mb-4 result-card">
+
+                    <div class="card-body p-4">
+
+                        <h4 class="fw-bold mb-4">
+                            Submitted Job Information
+                        </h4>
+
+
+                        <div class="mb-4">
+
+                            <h6 class="fw-bold">
+                                Job Title
+                            </h6>
+
+                            <p class="text-muted mb-0">
+
+                                {{ title if title else "Not provided" }}
+
+                            </p>
+
+                        </div>
+
+
+                        <div class="mb-4">
+
+                            <h6 class="fw-bold">
+                                Company Profile
+                            </h6>
+
+                            <p class="text-muted mb-0">
+
+                                {{
+                                    company_profile
+                                    if company_profile
+                                    else "Not provided"
+                                }}
+
+                            </p>
+
+                        </div>
+
+
+                        <div class="mb-4">
+
+                            <h6 class="fw-bold">
+                                LinkedIn Verification URL
+                            </h6>
+
+
+                            {% if linkedin_url %}
+
+                            <a
+                                href="{{ linkedin_url }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                {{ linkedin_url }}
+                            </a>
+
+                            {% else %}
+
+                            <p class="text-muted mb-0">
+                                Not provided
+                            </p>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <div class="mb-4">
+
+                            <h6 class="fw-bold">
+                                Job Description
+                            </h6>
+
+                            <p class="text-muted mb-0">
+
+                                {{ description }}
+
+                            </p>
+
+                        </div>
+
+
+                        <div class="mb-4">
+
+                            <h6 class="fw-bold">
+                                Requirements
+                            </h6>
+
+                            <p class="text-muted mb-0">
+
+                                {{
+                                    requirements
+                                    if requirements
+                                    else "Not provided"
+                                }}
+
+                            </p>
+
+                        </div>
+
+
+                        <div>
+
+                            <h6 class="fw-bold">
+                                Benefits
+                            </h6>
+
+                            <p class="text-muted mb-0">
+
+                                {{
+                                    benefits
+                                    if benefits
+                                    else "Not provided"
+                                }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     VERIFICATION GUIDANCE
+                ================================================== -->
+
+                <div class="card border-0 shadow-sm mb-4 result-card">
+
+                    <div class="card-body p-4">
+
+                        <h4 class="fw-bold mb-3">
+                            🛡️ Recommended Verification
+                        </h4>
+
+
+                        <p class="text-muted">
+
+                            Before applying to a suspicious job,
+                            verify the advertisement using more than
+                            one source.
+
+                        </p>
+
+
+                        <ul class="mb-0">
+
+                            <li class="mb-2">
+                                Check the official company or
+                                organization website.
+                            </li>
+
+                            <li class="mb-2">
+                                Verify the recruiter's official
+                                email domain.
+                            </li>
+
+                            <li class="mb-2">
+                                Compare the LinkedIn profile with
+                                the employer's official information.
+                            </li>
+
+                            <li class="mb-2">
+                                Never pay registration, processing
+                                or training fees without verification.
+                            </li>
+
+                            <li>
+                                Never immediately share passwords,
+                                OTPs, bank information or sensitive
+                                identity documents.
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     DISCLAIMER
+                ================================================== -->
+
+                <div class="alert alert-secondary">
+
+                    <strong>
+                        Important:
+                    </strong>
+
+                    This prediction is generated by a Machine Learning
+                    model and fraud-indicator rules.
+
+                    LinkedIn information, when provided, is displayed
+                    only for additional manual verification.
+
+                    The system should be used as a screening tool only.
+
+                    Always verify job listings through official company
+                    websites and trusted recruitment platforms.
+
+                </div>
+
+
+                <!-- =================================================
+                     ACTION BUTTONS
+                ================================================== -->
+
+                <div class="text-center mt-4">
+
+
+                    <a
+                        href="{{ url_for('download_report', prediction_id=prediction_id) }}"
+                        class="btn report-button btn-lg me-2 mb-2"
+                    >
+                        📄 Download Report
+                    </a>
+
+
+                    <a
+                        href="/predict"
+                        class="btn btn-primary btn-lg me-2 mb-2"
+                    >
+                        🔍 Check Another Job
+                    </a>
+
+
+                    <a
+                        href="/history"
+                        class="btn btn-outline-primary btn-lg me-2 mb-2"
+                    >
+                        📋 View History
+                    </a>
+
+
+                    <a
+                        href="/dashboard"
+                        class="btn btn-outline-dark btn-lg mb-2"
+                    >
+                        📊 Back to Dashboard
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="bg-dark text-white py-4">
+
+    <div class="container text-center">
+
+        <p class="mb-1">
+            Fake Job Detection Using Machine Learning & NLP
+        </p>
+
+        <small class="text-secondary">
+            JobSafe AI - Major Project
+        </small>
+
+    </div>
+
+</footer>
+
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+></script>
+
+
+</body>
+
+</html>

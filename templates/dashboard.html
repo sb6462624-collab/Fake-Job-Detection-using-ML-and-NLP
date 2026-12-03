@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Dashboard - JobSafe AI</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+        body {
+            background: #f5f7fb;
+        }
+
+        .top-card {
+            border-radius: 18px;
+        }
+
+        .action-card {
+            transition: 0.25s;
+            border-radius: 16px;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .metric-card {
+            border-radius: 16px;
+        }
+
+        .section-title {
+            font-weight: 700;
+        }
+
+        .model-table {
+            min-width: 750px;
+        }
+
+        .model-table th,
+        .model-table td {
+            padding: 14px 18px;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        .model-table th:first-child,
+        .model-table td:first-child {
+            text-align: left;
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="/">
+            &#128737;&#65039; JobSafe AI
+        </a>
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbar"
+            aria-controls="navbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+        >
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbar">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/">
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/about">
+                        About Us
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/register">
+                        Register
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/predict">
+                        Check Job
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="/dashboard">
+                        Dashboard
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link text-warning fw-bold" href="/admin">
+                        Admin Account
+                    </a>
+                </li>
+
+                <li class="nav-item ms-lg-2">
+                    <a class="btn btn-danger" href="/logout">
+                        Logout
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- =====================================================
+     WELCOME SECTION
+===================================================== -->
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="card border-0 shadow-sm top-card">
+
+            <div class="card-body p-5">
+
+                <div class="row align-items-center">
+
+                    <div class="col-lg-8">
+
+                        <p class="text-primary fw-bold mb-2">
+                            Welcome to JobSafe AI 👋
+                        </p>
+
+                        <p class="text-muted mb-2">
+                            Team Project - Fake Job Detection Using Machine Learning & NLP
+                        </p>
+
+                        <h1 class="fw-bold">
+                            Job Safety Dashboard
+                        </h1>
+
+                        <p class="lead text-muted">
+                            Check suspicious job advertisements,
+                            test complete CSV datasets,
+                            review prediction history and understand
+                            the machine learning model performance.
+                        </p>
+
+                        <div class="mt-4 d-flex gap-2 flex-wrap">
+
+                            <a
+                                href="/predict"
+                                class="btn btn-primary btn-lg"
+                            >
+                                🔍 Check New Job
+                            </a>
+
+                            <a
+                                href="/batch_test"
+                                class="btn btn-success btn-lg"
+                            >
+                                📂 Batch Dataset Test
+                            </a>
+
+                            <a
+                                href="/history"
+                                class="btn btn-outline-dark btn-lg"
+                            >
+                                📋 Prediction History
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-lg-4 text-center mt-4 mt-lg-0">
+
+                        <div style="font-size:100px;">
+                            🛡️
+                        </div>
+
+                        <h4 class="fw-bold">
+                            Stay JobSafe
+                        </h4>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     QUICK ACTIONS
+===================================================== -->
+
+<section class="pb-5">
+
+    <div class="container">
+
+        <h2 class="section-title mb-4">
+            Quick Actions
+        </h2>
+
+        <div class="row g-4">
+
+
+            <!-- CHECK JOB -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="card border-0 shadow-sm h-100 action-card">
+
+                    <div class="card-body p-4 text-center">
+
+                        <div style="font-size:50px;">
+                            🔍
+                        </div>
+
+                        <h4 class="fw-bold mt-3">
+                            Check a Job
+                        </h4>
+
+                        <p class="text-muted">
+                            Analyze a single job advertisement
+                            using Machine Learning and NLP.
+                        </p>
+
+                        <a
+                            href="/predict"
+                            class="btn btn-primary"
+                        >
+                            Start Detection
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BATCH DATASET TEST -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="card border-0 shadow-sm h-100 action-card">
+
+                    <div class="card-body p-4 text-center">
+
+                        <div style="font-size:50px;">
+                            📂
+                        </div>
+
+                        <h4 class="fw-bold mt-3">
+                            Batch Dataset Testing
+                        </h4>
+
+                        <p class="text-muted">
+                            Upload a CSV dataset and analyze
+                            multiple job advertisements at once.
+                        </p>
+
+                        <a
+                            href="/batch_test"
+                            class="btn btn-success"
+                        >
+                            Upload Dataset
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- HISTORY -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="card border-0 shadow-sm h-100 action-card">
+
+                    <div class="card-body p-4 text-center">
+
+                        <div style="font-size:50px;">
+                            📋
+                        </div>
+
+                        <h4 class="fw-bold mt-3">
+                            Prediction History
+                        </h4>
+
+                        <p class="text-muted">
+                            Review jobs that you previously
+                            checked using JobSafe AI.
+                        </p>
+
+                        <a
+                            href="/history"
+                            class="btn btn-primary"
+                        >
+                            View History
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SAFETY TIPS -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="card border-0 shadow-sm h-100 action-card">
+
+                    <div class="card-body p-4 text-center">
+
+                        <div style="font-size:50px;">
+                            🛡️
+                        </div>
+
+                        <h4 class="fw-bold mt-3">
+                            Safety Tips
+                        </h4>
+
+                        <p class="text-muted">
+                            Learn common warning signs
+                            of fraudulent job advertisements.
+                        </p>
+
+                        <a
+                            href="#safety-tips"
+                            class="btn btn-outline-primary"
+                        >
+                            View Tips
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     DATASET OVERVIEW
+===================================================== -->
+
+<section class="pb-5">
+
+    <div class="container">
+
+        <h2 class="section-title mb-4">
+            Original EMSCAD Dataset Overview
+        </h2>
+
+        <p class="text-muted mb-4">
+            Original EMSCAD benchmark: 17,880 jobs.
+            The active improved model also uses 1,000 additional fake-job
+            training samples.
+        </p>
+
+
+        <div class="row g-4">
+
+
+            <div class="col-md-3">
+
+                <div class="card border-0 shadow-sm metric-card">
+
+                    <div class="card-body text-center p-4">
+
+                        <h6 class="text-muted">
+                            Original EMSCAD Jobs
+                        </h6>
+
+                        <h2 class="fw-bold text-primary">
+                            17,880
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <div class="card border-0 shadow-sm metric-card">
+
+                    <div class="card-body text-center p-4">
+
+                        <h6 class="text-muted">
+                            EMSCAD Real Jobs
+                        </h6>
+
+                        <h2 class="fw-bold text-success">
+                            17,014
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <div class="card border-0 shadow-sm metric-card">
+
+                    <div class="card-body text-center p-4">
+
+                        <h6 class="text-muted">
+                            EMSCAD Fake Jobs
+                        </h6>
+
+                        <h2 class="fw-bold text-danger">
+                            866
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <div class="card border-0 shadow-sm metric-card">
+
+                    <div class="card-body text-center p-4">
+
+                        <h6 class="text-muted">
+                            Selected Model
+                        </h6>
+
+                        <h5 class="fw-bold">
+                            Improved Logistic Regression
+                        </h5>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     MODEL PERFORMANCE
+===================================================== -->
+
+<section class="pb-5">
+
+    <div class="container">
+
+        <h2 class="section-title mb-4">
+            Model Performance
+        </h2>
+
+        <div class="row g-4">
+
+
+            <div class="col-md-3">
+
+                <div class="card border-0 shadow-sm metric-card">
+
+                    <div class="card-body text-center p-4">
+
+                        <h6 class="text-muted">
+                            Accuracy
+                        </h6>
+
+                        <h2 class="fw-bold text-primary">
+                            98.01%
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <div class="card border-0 shadow-sm metric-card">
+
+                    <div class="card-body text-center p-4">
+
+                        <h6 class="text-muted">
+                            Precision
+                        </h6>
+
+                        <h2 class="fw-bold text-primary">
+                            77.13%
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <div class="card border-0 shadow-sm metric-card">
+
+                    <div class="card-body text-center p-4">
+
+                        <h6 class="text-muted">
+                            Recall
+                        </h6>
+
+                        <h2 class="fw-bold text-success">
+                            83.82%
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <div class="card border-0 shadow-sm metric-card">
+
+                    <div class="card-body text-center p-4">
+
+                        <h6 class="text-muted">
+                            F1 Score
+                        </h6>
+
+                        <h2 class="fw-bold text-primary">
+                            80.33%
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     MODEL COMPARISON
+===================================================== -->
+
+<section class="pb-5">
+
+    <div class="container">
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body p-4">
+
+                <h3 class="fw-bold mb-4">
+                    Model Comparison
+                </h3>
+
+
+                <div class="table-responsive">
+
+                    <table
+                        class="table table-bordered table-hover align-middle model-table"
+                    >
+
+                        <thead class="table-dark">
+
+                            <tr>
+
+                                <th scope="col">
+                                    Model
+                                </th>
+
+                                <th scope="col">
+                                    Accuracy
+                                </th>
+
+                                <th scope="col">
+                                    Precision
+                                </th>
+
+                                <th scope="col">
+                                    Recall
+                                </th>
+
+                                <th scope="col">
+                                    F1 Score
+                                </th>
+
+                                <th scope="col">
+                                    ROC-AUC
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+
+                            <tr>
+
+                                <td>
+                                    <strong>
+                                        Improved Logistic Regression
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    98.01%
+                                </td>
+
+                                <td>
+                                    77.13%
+                                </td>
+
+                                <td class="text-success fw-bold">
+                                    83.82%
+                                </td>
+
+                                <td class="text-success fw-bold">
+                                    80.33%
+                                </td>
+
+                                <td>
+                                    97.71%
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+                                    Random Forest
+                                </td>
+
+                                <td>
+                                    97.79%
+                                </td>
+
+                                <td>
+                                    98.96%
+                                </td>
+
+                                <td>
+                                    54.91%
+                                </td>
+
+                                <td>
+                                    70.63%
+                                </td>
+
+                                <td>
+                                    98.88%
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div class="alert alert-info mt-3 mb-0">
+
+                    <strong>Selected Model:</strong>
+
+                    Improved Logistic Regression is selected because it
+                    provides stronger fake-job recall and balanced
+                    overall performance for fraudulent-job detection.
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     MODEL ANALYSIS
+===================================================== -->
+
+<section class="pb-5">
+
+    <div class="container">
+
+        <h2 class="section-title mb-4">
+            Model Analysis
+        </h2>
+
+        <div class="row g-4">
+
+
+            <div class="col-lg-6">
+
+                <div class="card border-0 shadow-sm h-100">
+
+                    <div class="card-body p-4">
+
+                        <h5 class="fw-bold text-center mb-3">
+                            Class Distribution
+                        </h5>
+
+                        <img
+                            src="/static/images/class_distribution.png"
+                            class="img-fluid"
+                            alt="Class Distribution"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-6">
+
+                <div class="card border-0 shadow-sm h-100">
+
+                    <div class="card-body p-4">
+
+                        <h5 class="fw-bold text-center mb-3">
+                            Model Comparison
+                        </h5>
+
+                        <img
+                            src="/static/images/model_comparison.png"
+                            class="img-fluid"
+                            alt="Model Comparison"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SAFETY TIPS
+===================================================== -->
+
+<section
+    class="pb-5"
+    id="safety-tips"
+>
+
+    <div class="container">
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body p-5">
+
+                <h2 class="fw-bold mb-4">
+                    🛡️ Job Fraud Safety Tips
+                </h2>
+
+                <div class="row g-4">
+
+
+                    <div class="col-md-6">
+
+                        <div class="alert alert-warning">
+                            ⚠️ Never pay a registration,
+                            processing or training fee
+                            without verifying the employer.
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <div class="alert alert-warning">
+                            ⚠️ Be cautious when recruiters
+                            communicate only through WhatsApp
+                            or Telegram.
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <div class="alert alert-warning">
+                            ⚠️ Do not immediately share bank
+                            account details or sensitive
+                            identity documents.
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <div class="alert alert-warning">
+                            ⚠️ Verify the employer using the
+                            company's official website and
+                            trusted recruitment platforms.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="bg-dark text-white py-4">
+
+    <div class="container text-center">
+
+        <p class="mb-1">
+            Fake Job Detection Using Machine Learning & NLP
+        </p>
+
+        <small class="text-secondary">
+            JobSafe AI - Major Project
+        </small>
+
+    </div>
+
+</footer>
+
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+></script>
+
+</body>
+
+</html>

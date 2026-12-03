@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Prediction History - JobSafe AI</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        body {
+            background: #f5f7fb;
+        }
+
+        .history-card {
+            border-radius: 18px;
+        }
+
+        .summary-card {
+            border-radius: 16px;
+        }
+
+        .history-table {
+            min-width: 1280px;
+        }
+
+        .history-table th,
+        .history-table td {
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        .job-title-cell {
+            white-space: normal !important;
+            min-width: 200px;
+        }
+
+        .linkedin-btn {
+            background: #0a66c2;
+            border-color: #0a66c2;
+            color: white;
+        }
+
+        .linkedin-btn:hover {
+            background: #084f96;
+            border-color: #084f96;
+            color: white;
+        }
+
+        .report-btn {
+            background: #6f42c1;
+            border-color: #6f42c1;
+            color: white;
+        }
+
+        .report-btn:hover {
+            background: #59359c;
+            border-color: #59359c;
+            color: white;
+        }
+
+        .action-buttons {
+            min-width: 145px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="/">
+            &#128737;&#65039; JobSafe AI
+        </a>
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbar"
+            aria-controls="navbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+        >
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbar">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/">
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/about">
+                        About Us
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/register">
+                        Register
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/predict">
+                        Check Job
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="/dashboard">
+                        Dashboard
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link text-warning fw-bold" href="/admin">
+                        Admin Account
+                    </a>
+                </li>
+
+                <li class="nav-item ms-lg-2">
+                    <a class="btn btn-danger" href="/logout">
+                        Logout
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<section class="py-5 bg-white">
+
+    <div class="container">
+
+        <div class="text-center">
+
+            <span class="badge bg-primary mb-3">
+                Saved Analysis
+            </span>
+
+
+            <h1 class="fw-bold">
+                Prediction History
+            </h1>
+
+
+            <p class="lead text-muted">
+
+                Review previous job predictions,
+                LinkedIn verification links
+                and download saved PDF reports.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FLASH MESSAGES
+===================================================== -->
+
+<div class="container mt-4">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+            {% for category, message in messages %}
+
+                <div
+                    class="alert alert-{{ category }} alert-dismissible fade show"
+                    role="alert"
+                >
+
+                    {{ message }}
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert"
+                    ></button>
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+</div>
+
+
+<!-- =====================================================
+     HISTORY
+===================================================== -->
+
+<section class="py-5">
+
+    <div class="container">
+
+
+        {% if predictions %}
+
+
+        <!-- =================================================
+             SUMMARY CARDS
+        ================================================== -->
+
+        <div class="row g-4 mb-4 justify-content-center">
+
+
+            <!-- TOTAL PREDICTIONS -->
+
+            <div class="col-md-5">
+
+                <div class="card border-0 shadow-sm summary-card">
+
+                    <div class="card-body text-center p-4">
+
+                        <div style="font-size:40px;">
+                            📊
+                        </div>
+
+
+                        <h6 class="text-muted mt-2">
+                            Total Predictions
+                        </h6>
+
+
+                        <h2 class="fw-bold text-primary">
+                            {{ predictions|length }}
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- LATEST JOB -->
+
+            <div class="col-md-5">
+
+                <div class="card border-0 shadow-sm summary-card">
+
+                    <div class="card-body text-center p-4">
+
+                        <div style="font-size:40px;">
+                            📋
+                        </div>
+
+
+                        <h6 class="text-muted mt-2">
+                            Latest Job
+                        </h6>
+
+
+                        <h5 class="fw-bold">
+
+                            {{
+                                predictions[0]["title"]
+                                if predictions[0]["title"]
+                                else "Not Provided"
+                            }}
+
+                        </h5>
+
+
+                        {% if predictions[0]["prediction"] == "FAKE JOB" %}
+
+                            <span class="badge bg-danger">
+                                ⚠️ FAKE JOB
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-success">
+                                ✅ REAL JOB
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             HISTORY TABLE
+        ================================================== -->
+
+        <div class="card border-0 shadow history-card">
+
+            <div class="card-body p-4">
+
+
+                <!-- TOP CONTROLS -->
+
+                <div
+                    class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3"
+                >
+
+                    <div>
+
+                        <h3 class="fw-bold mb-1">
+                            Your Prediction Records
+                        </h3>
+
+                        <p class="text-muted mb-0">
+
+                            Review predictions, open LinkedIn profiles
+                            and download PDF reports.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="d-flex gap-2 flex-wrap">
+
+
+                        <!-- CHECK NEW JOB -->
+
+                        <a
+                            href="/predict"
+                            class="btn btn-primary"
+                        >
+                            + Check New Job
+                        </a>
+
+
+                        <!-- DELETE ALL HISTORY -->
+
+                        <form
+                            action="{{ url_for('delete_all_history') }}"
+                            method="POST"
+                            onsubmit="return confirm('Are you sure you want to delete ALL prediction history? This cannot be undone.');"
+                        >
+
+                            <button
+                                type="submit"
+                                class="btn btn-danger"
+                            >
+                                🗑 Delete All History
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     TABLE
+                ================================================== -->
+
+                <div class="table-responsive">
+
+                    <table
+                        class="table table-bordered table-hover align-middle history-table"
+                    >
+
+                        <thead class="table-dark">
+
+                            <tr>
+
+                                <th>
+                                    #
+                                </th>
+
+                                <th>
+                                    Job Title
+                                </th>
+
+                                <th>
+                                    Prediction
+                                </th>
+
+                                <th>
+                                    Fraud Probability
+                                </th>
+
+                                <th>
+                                    Real Probability
+                                </th>
+
+                                <th>
+                                    LinkedIn
+                                </th>
+
+                                <th>
+                                    Date
+                                </th>
+
+                                <th>
+                                    Actions
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for prediction in predictions %}
+
+                            <tr>
+
+
+                                <!-- NUMBER -->
+
+                                <td>
+                                    {{ loop.index }}
+                                </td>
+
+
+                                <!-- JOB TITLE -->
+
+                                <td class="fw-semibold job-title-cell">
+
+                                    {% if prediction["title"] %}
+
+                                        {{ prediction["title"] }}
+
+                                    {% else %}
+
+                                        Not Provided
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- PREDICTION -->
+
+                                <td>
+
+                                    {% if prediction["prediction"] == "FAKE JOB" %}
+
+                                        <span
+                                            class="badge bg-danger px-3 py-2"
+                                        >
+                                            ⚠️ FAKE JOB
+                                        </span>
+
+                                    {% else %}
+
+                                        <span
+                                            class="badge bg-success px-3 py-2"
+                                        >
+                                            ✅ REAL JOB
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- FRAUD PROBABILITY -->
+
+                                <td>
+
+                                    <div class="fw-bold text-danger mb-1">
+
+                                        {{ prediction["fraud_probability"] }}%
+
+                                    </div>
+
+
+                                    <div
+                                        class="progress"
+                                        style="height:8px; min-width:120px;"
+                                    >
+
+                                        <div
+                                            class="progress-bar bg-danger"
+                                            style="width: {{ prediction['fraud_probability'] }}%;"
+                                        >
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+
+                                <!-- REAL PROBABILITY -->
+
+                                <td>
+
+                                    <div class="fw-bold text-success mb-1">
+
+                                        {{ prediction["real_probability"] }}%
+
+                                    </div>
+
+
+                                    <div
+                                        class="progress"
+                                        style="height:8px; min-width:120px;"
+                                    >
+
+                                        <div
+                                            class="progress-bar bg-success"
+                                            style="width: {{ prediction['real_probability'] }}%;"
+                                        >
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+
+                                <!-- LINKEDIN -->
+
+                                <td>
+
+                                    {% if prediction["linkedin_url"] %}
+
+                                        <a
+                                            href="{{ prediction['linkedin_url'] }}"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="btn btn-sm linkedin-btn"
+                                        >
+                                            🔗 Open LinkedIn
+                                        </a>
+
+                                    {% else %}
+
+                                        <span class="badge bg-secondary">
+                                            Not Provided
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- DATE -->
+
+                                <td>
+
+                                    {{ prediction["created_at"] }}
+
+                                </td>
+
+
+                                <!-- ACTIONS -->
+
+                                <td class="action-buttons">
+
+
+                                    <!-- DOWNLOAD REPORT -->
+
+                                    <a
+                                        href="{{ url_for('download_report', prediction_id=prediction['id']) }}"
+                                        class="btn btn-sm report-btn w-100 mb-2"
+                                    >
+                                        📄 Download Report
+                                    </a>
+
+
+                                    <!-- DELETE -->
+
+                                    <form
+                                        action="{{ url_for('delete_prediction', prediction_id=prediction['id']) }}"
+                                        method="POST"
+                                        onsubmit="return confirm('Are you sure you want to delete this prediction?');"
+                                    >
+
+                                        <button
+                                            type="submit"
+                                            class="btn btn-sm btn-outline-danger w-100"
+                                        >
+                                            🗑 Delete
+                                        </button>
+
+                                    </form>
+
+                                </td>
+
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             PDF REPORT INFORMATION
+        ================================================== -->
+
+        <div class="alert alert-secondary mt-4">
+
+            <strong>
+                📄 PDF Prediction Reports:
+            </strong>
+
+            Each saved prediction can be downloaded as a PDF report.
+
+            The report contains the saved REAL/FAKE prediction,
+            fraud probability, real-job probability,
+            submitted job information,
+            LinkedIn verification information,
+            fraud indicators and safety guidance.
+
+        </div>
+
+
+        <!-- =================================================
+             LINKEDIN INFORMATION
+        ================================================== -->
+
+        <div class="alert alert-primary mt-3">
+
+            <strong>
+                🔗 LinkedIn Verification:
+            </strong>
+
+            If a LinkedIn URL was provided during job analysis,
+            you can reopen it from your prediction history.
+
+            LinkedIn information is for manual verification only
+            and does not change the Machine Learning prediction.
+
+        </div>
+
+
+        <!-- =================================================
+             SAFETY MESSAGE
+        ================================================== -->
+
+        <div class="alert alert-info mt-3">
+
+            <strong>
+                🛡️ Reminder:
+            </strong>
+
+            Prediction history helps you review previous checks,
+            but job advertisements and online profiles can change over time.
+
+            Always verify suspicious postings using official company
+            or organization sources before applying.
+
+        </div>
+
+
+        {% else %}
+
+
+        <!-- =================================================
+             EMPTY HISTORY
+        ================================================== -->
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-7">
+
+                <div class="card border-0 shadow-sm history-card">
+
+                    <div class="card-body p-5 text-center">
+
+                        <div style="font-size:80px;">
+                            📭
+                        </div>
+
+
+                        <h2 class="fw-bold mt-3">
+                            No Prediction History
+                        </h2>
+
+
+                        <p class="text-muted">
+
+                            You have not analyzed any job advertisements yet.
+
+                        </p>
+
+
+                        <a
+                            href="/predict"
+                            class="btn btn-primary btn-lg mt-2"
+                        >
+                            🔍 Check Your First Job
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="bg-dark text-white py-4">
+
+    <div class="container text-center">
+
+        <p class="mb-1">
+            Fake Job Detection Using Machine Learning & NLP
+        </p>
+
+        <small class="text-secondary">
+            JobSafe AI - Major Project
+        </small>
+
+    </div>
+
+</footer>
+
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+></script>
+
+
+</body>
+
+</html>

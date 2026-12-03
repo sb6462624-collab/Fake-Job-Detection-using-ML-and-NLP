@@ -1,0 +1,26 @@
+step 1: we have collect data from kaggle
+1 we have paste traning data.csv
+2.─ notebooks
+    └── 01_data_analysis.ipynb
+   ✅ Dataset loaded
+✅ 20,434 rows
+✅ 18 columns
+✅ Column names checked
+✅ Real/Fake checked
+✅ Missing values checked
+✅ Duplicate rows checked
+✅ Graph created
+
+ step 3 :Create the preprocessing notebook 
+
+✅ Loaded dataset
+✅ Removed missing target labels
+✅ Removed duplicates
+✅ Converted f/t → 0/1
+✅ Combined text columns
+✅ Lowercase
+✅ Removed HTML tags
+✅ Removed extra spaces
+✅ Removed punctuation
+✅ Removed stopwords
+✅ Applied stemming

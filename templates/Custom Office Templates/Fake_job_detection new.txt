@@ -1,0 +1,66 @@
+Fake_job_detection/
+│
+├── dataset/
+│   └── fake_job_postings.csv
+│
+├── notebooks/
+│   ├── 01_data_analysis.ipynb
+│   ├── 02_text_preprocessing.ipynb
+│   ├── 03_tfidf_bow.ipynb
+│   ├── 04_baseline_models.ipynb
+│   ├── 05_smote_adasyn.ipynb
+│   ├── 06_feature_selection.ipynb
+│   ├── 07_model_comparison.ipynb
+│   └── 08_ensemble_model.ipynb
+│
+├── src/ done 
+│   ├── __init__.py
+│   │
+│   ├── data_analysis.py
+│   ├── preprocessing.py
+│   ├── feature_extraction.py
+│   ├── feature_selection.py
+│   ├── resampling.py
+│   ├── train_model.py
+│   ├── evaluate_model.py
+│   └── predict.py
+│
+├── models/
+│   ├── tfidf_vectorizer.pkl
+│   ├── feature_selector.pkl
+│   └── fake_job_model.pkl
+│
+├── app/
+│   ├── __init__.py
+│   └── app.py
+│
+├── templates/
+│   ├── index.html
+│   ├── result.html
+│   └── dashboard.html
+│
+├── static/
+│   ├── css/
+│   │   └── style.css
+│   │
+│   ├── js/
+│   │   └── script.js
+│   │
+│   └── images/
+│
+├── results/
+│   ├── confusion_matrix.png
+│   ├── roc_curve.png
+│   ├── model_comparison.png
+│   ├── class_distribution.png
+│   └── results.csv
+│
+├── tests/
+│   ├── test_preprocessing.py
+│   ├── test_model.py
+│   └── test_prediction.py
+│
+├── .gitignore
+├── requirements.txt
+├── README.md
+└── run.py

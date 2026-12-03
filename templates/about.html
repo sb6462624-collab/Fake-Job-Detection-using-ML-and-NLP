@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us - JobSafe AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f7fb;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================== */
+
+        .navbar {
+            background: #0f172a;
+            color: white;
+            padding: 16px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #e2e8f0;
+            text-decoration: none;
+            padding: 8px 11px;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links .active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .admin-link {
+            border: 1px solid #f59e0b;
+            color: #fbbf24 !important;
+        }
+
+        .admin-link:hover {
+            background: #f59e0b !important;
+            color: white !important;
+        }
+
+        /* =========================
+           HERO
+        ========================== */
+
+        .hero {
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(15, 23, 42, 0.97),
+                    rgba(37, 99, 235, 0.90)
+                );
+            color: white;
+            text-align: center;
+            padding: 75px 20px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            padding: 7px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            max-width: 800px;
+            margin: auto;
+            font-size: 17px;
+            color: #e2e8f0;
+        }
+
+        /* =========================
+           MAIN
+        ========================== */
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .section {
+            padding: 65px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 31px;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #64748b;
+            max-width: 750px;
+            margin: auto;
+        }
+
+        /* =========================
+           ABOUT CARD
+        ========================== */
+
+        .about-card {
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+        }
+
+        .about-card h3 {
+            color: #2563eb;
+            margin-bottom: 15px;
+        }
+
+        .about-card p {
+            margin-bottom: 15px;
+            color: #475569;
+        }
+
+        /* =========================
+           WHY PROJECT
+        ========================== */
+
+        .problem-box {
+            background: #fff7ed;
+            border-left: 5px solid #f97316;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        .problem-box h3 {
+            color: #c2410c;
+            margin-bottom: 12px;
+        }
+
+        .problem-box p {
+            color: #475569;
+        }
+
+        /* =========================
+           WORKFLOW
+        ========================== */
+
+        .workflow-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 18px;
+        }
+
+        .workflow-card {
+            background: white;
+            padding: 25px 18px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            transition: 0.3s;
+        }
+
+        .workflow-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .workflow-icon {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .workflow-card h4 {
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        .workflow-card p {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        /* =========================
+           MODEL
+        ========================== */
+
+        .model-box {
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+        }
+
+        .model-name {
+            color: #2563eb;
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .metric {
+            background: #eff6ff;
+            padding: 28px 15px;
+            text-align: center;
+            border-radius: 12px;
+            border: 1px solid #bfdbfe;
+        }
+
+        .metric h3 {
+            font-size: 30px;
+            color: #2563eb;
+        }
+
+        .metric p {
+            margin-top: 4px;
+            color: #475569;
+            font-weight: bold;
+        }
+
+        /* =========================
+           TECHNOLOGY
+        ========================== */
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .tech-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .tech-card h4 {
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .tech-card p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* =========================
+           FEATURES
+        ========================== */
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border-left: 4px solid #2563eb;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .feature-card h4 {
+            margin-bottom: 7px;
+            color: #0f172a;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* =========================
+           DISCLAIMER
+        ========================== */
+
+        .disclaimer {
+            background: #fefce8;
+            border: 1px solid #fde68a;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 35px;
+        }
+
+        .disclaimer h4 {
+            color: #a16207;
+            margin-bottom: 8px;
+        }
+
+        .disclaimer p {
+            color: #475569;
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 28px 20px;
+            margin-top: 40px;
+        }
+
+        footer strong {
+            color: white;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================== */
+
+        @media (max-width: 1000px) {
+
+            .workflow-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tech-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            .navbar {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .nav-links {
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .workflow-grid,
+            .metrics-grid,
+            .tech-grid,
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================== -->
+
+<nav class="navbar" style="position: sticky; top: 0; z-index: 1050; width: 100%;">
+
+    <a href="/" class="brand">
+        🛡️ JobSafe AI
+    </a>
+
+    <div class="nav-links">
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="/about" class="active">
+            About Us
+        </a>
+
+        <a href="/register">
+            Register
+        </a>
+
+        <a href="/predict">
+            Check Job
+        </a>
+
+        <a href="/dashboard">
+            Dashboard
+        </a>
+
+        <a href="/admin" class="admin-link">
+            🔐 Admin Account
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     HERO
+========================== -->
+
+<section class="hero">
+
+    <div class="hero-badge">
+        Fake Job Detection Using Machine Learning & NLP
+    </div>
+
+    <h1>About JobSafe AI</h1>
+
+    <p>
+        JobSafe AI is an intelligent Fake Job Posting Detection system
+        designed to help users identify suspicious online job advertisements
+        using Machine Learning and Natural Language Processing.
+    </p>
+
+</section>
+
+
+<!-- =========================
+     ABOUT PROJECT
+========================== -->
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>About Our Project</h2>
+
+            <p>
+                A Machine Learning based screening system for detecting
+                potentially fraudulent job advertisements.
+            </p>
+
+        </div>
+
+
+        <div class="about-card">
+
+            <h3>🛡️ JobSafe AI</h3>
+
+            <p>
+                The growth of online recruitment platforms has made finding
+                jobs easier, but it has also increased the number of fake and
+                fraudulent job advertisements.
+            </p>
+
+            <p>
+                JobSafe AI analyzes job advertisement information and predicts
+                whether a posting is more likely to be a
+                <strong>REAL JOB</strong> or a
+                <strong>FAKE JOB</strong>.
+            </p>
+
+            <p>
+                The system combines
+                <strong>Natural Language Processing (NLP)</strong>,
+                <strong>TF-IDF feature extraction</strong> and a trained
+                <strong>Machine Learning model</strong>
+                to analyze textual patterns present in job advertisements.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     WHY PROJECT
+========================== -->
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>Why JobSafe AI?</h2>
+
+        </div>
+
+
+        <div class="problem-box">
+
+            <h3>⚠️ Problem Addressed</h3>
+
+            <p>
+                Fake job advertisements may attempt to collect application
+                fees, steal personal information, request bank details,
+                redirect applicants to suspicious communication channels,
+                or waste the valuable time of job seekers.
+            </p>
+
+            <br>
+
+            <p>
+                JobSafe AI provides an automated screening mechanism that can
+                help users identify suspicious advertisements before applying
+                or sharing sensitive information.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     HOW IT WORKS
+========================== -->
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>How It Works</h2>
+
+            <p>
+                Job advertisements pass through a complete NLP and Machine
+                Learning pipeline before the final prediction is generated.
+            </p>
+
+        </div>
+
+
+        <div class="workflow-grid">
+
+            <div class="workflow-card">
+
+                <div class="workflow-icon">📝</div>
+
+                <h4>1. Enter Details</h4>
+
+                <p>
+                    Enter the job title, company profile, description,
+                    requirements and benefits.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-card">
+
+                <div class="workflow-icon">🧹</div>
+
+                <h4>2. NLP Processing</h4>
+
+                <p>
+                    Job text is cleaned, normalized, stopwords are removed
+                    and words are stemmed.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-card">
+
+                <div class="workflow-icon">🔢</div>
+
+                <h4>3. TF-IDF</h4>
+
+                <p>
+                    Processed text is converted into numerical TF-IDF
+                    feature vectors.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-card">
+
+                <div class="workflow-icon">🤖</div>
+
+                <h4>4. ML Analysis</h4>
+
+                <p>
+                    The trained Machine Learning model analyzes the
+                    generated features.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-card">
+
+                <div class="workflow-icon">📊</div>
+
+                <h4>5. Result</h4>
+
+                <p>
+                    The user receives a REAL JOB or FAKE JOB prediction
+                    with probability values.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     SELECTED MODEL
+========================== -->
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>Selected Machine Learning Model</h2>
+
+        </div>
+
+
+        <div class="model-box">
+
+            <div class="model-name">
+                🤖 Improved Logistic Regression
+            </div>
+
+            <p>
+                Improved Logistic Regression was selected because it provides
+                strong fake-job recall while maintaining balanced overall
+                classification performance.
+            </p>
+
+
+            <div class="metrics-grid">
+
+                <div class="metric">
+
+                    <h3>98.01%</h3>
+
+                    <p>Accuracy</p>
+
+                </div>
+
+
+                <div class="metric">
+
+                    <h3>83.82%</h3>
+
+                    <p>Fake Job Recall</p>
+
+                </div>
+
+
+                <div class="metric">
+
+                    <h3>97.71%</h3>
+
+                    <p>ROC-AUC</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     TECHNOLOGIES
+========================== -->
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>Technologies Used</h2>
+
+        </div>
+
+
+        <div class="tech-grid">
+
+            <div class="tech-card">
+
+                <h4>🐍 Python</h4>
+
+                <p>
+                    Main programming language used for ML,
+                    NLP and backend development.
+                </p>
+
+            </div>
+
+
+            <div class="tech-card">
+
+                <h4>🤖 Scikit-learn</h4>
+
+                <p>
+                    Used for TF-IDF, Machine Learning training
+                    and prediction.
+                </p>
+
+            </div>
+
+
+            <div class="tech-card">
+
+                <h4>🌐 Flask</h4>
+
+                <p>
+                    Provides the backend and connects the
+                    Machine Learning model with the website.
+                </p>
+
+            </div>
+
+
+            <div class="tech-card">
+
+                <h4>🗄️ SQLite</h4>
+
+                <p>
+                    Stores user accounts and saved
+                    prediction records.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     MAIN FEATURES
+========================== -->
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>Main System Features</h2>
+
+        </div>
+
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+
+                <h4>🔍 Job Detection</h4>
+
+                <p>
+                    Analyze individual job advertisements.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <h4>📊 Prediction Probability</h4>
+
+                <p>
+                    Shows fraud and real-job probability percentages.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <h4>⚠️ Fraud Indicators</h4>
+
+                <p>
+                    Highlights common suspicious job-related indicators.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <h4>📧 Email Warning</h4>
+
+                <p>
+                    Sends an email warning when a fake job is detected.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <h4>📄 PDF Report</h4>
+
+                <p>
+                    Generates downloadable prediction reports.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <h4>📋 Prediction History</h4>
+
+                <p>
+                    Allows registered users to review previous predictions.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <h4>📂 Batch Dataset Testing</h4>
+
+                <p>
+                    Upload CSV datasets and analyze multiple job postings.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <h4>🔗 LinkedIn Verification</h4>
+
+                <p>
+                    Supports optional LinkedIn links for manual verification.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <h4>🔐 Admin Dashboard</h4>
+
+                <p>
+                    Provides protected system-wide user and prediction management.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="disclaimer">
+
+            <h4>⚠️ Important Disclaimer</h4>
+
+            <p>
+                JobSafe AI is designed as a screening and decision-support tool.
+                A Machine Learning prediction does not guarantee that a job is
+                genuine or fraudulent. Users should verify suspicious job
+                advertisements using official company websites and trusted
+                recruitment sources.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================== -->
+
+<footer>
+
+    <strong>JobSafe AI</strong>
+
+    <br>
+
+    Fake Job Detection Using Machine Learning & NLP
+
+    <br><br>
+
+    Major Project
+
+</footer>
+
+
+</body>
+</html>
